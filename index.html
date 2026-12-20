@@ -496,28 +496,43 @@
                     </div>
                 </div>
 
-                <!-- Formularz kontaktowy -->
-                <form action="mailto:biperson@gmail.com" method="post" enctype="text/plain" class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-4">
+                <!-- Formularz kontaktowy (Web3Forms -> e-mail) -->
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-4">
                     <h3 class="text-xl font-bold text-emerald-400 mb-2 font-geometric">Wyślij szybką wiadomość</h3>
-                    
+
+                    <!-- Ustawienia Web3Forms -->
+                    <input type="hidden" name="access_key" value="7a82a90c-d0e3-43d6-9059-3cfcf5a3fa6d">
+                    <input type="hidden" name="subject" value="Nowa wiadomość ze strony Camp Biper">
+                    <input type="hidden" name="from_name" value="Strona Camp Biper">
+                    <!-- Ukryte pole antyspamowe (musi zostać puste) -->
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
                     <div>
                         <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Imię i Nazwisko</label>
-                        <input type="text" name="Imię i nazwisko" required placeholder="np. Jan Kowalski" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <input type="text" name="name" required placeholder="np. Jan Kowalski" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Numer telefonu / E-mail</label>
-                        <input type="text" name="Kontakt" required placeholder="Twój telefon lub mail" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">E-mail</label>
+                        <input type="email" name="email" required placeholder="Twój adres e-mail" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Numer telefonu (opcjonalnie)</label>
+                        <input type="tel" name="phone" placeholder="np. 600 000 000" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
                     </div>
 
                     <div>
                         <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Wiadomość / Zapytanie o termin</label>
-                        <textarea name="Wiadomość" rows="4" required placeholder="Dzień dobry, chciałbym zapytać o rezerwację miejsca..." class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium"></textarea>
+                        <textarea name="message" rows="4" required placeholder="Dzień dobry, chciałbym zapytać o rezerwację miejsca..." class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
-                        <span>✉️</span> Wyślij wiadomość mailową
+                    <button id="contact-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                        <span>✉️</span> <span id="contact-submit-text">Wyślij wiadomość mailową</span>
                     </button>
+
+                    <!-- Komunikat o wyniku wysyłki -->
+                    <p id="contact-result" class="hidden text-center font-bold rounded-xl p-3"></p>
                 </form>
 
             </div>
@@ -563,6 +578,50 @@
                 forceCloseLightbox();
             }
         });
+    </script>
+
+    <!-- SKRYPT FORMULARZA KONTAKTOWEGO (wysyłka bez przeładowania strony) -->
+    <script>
+        (function () {
+            const form = document.getElementById('contact-form');
+            const result = document.getElementById('contact-result');
+            const btn = document.getElementById('contact-submit');
+            const btnText = document.getElementById('contact-submit-text');
+            const defaultText = btnText.textContent;
+
+            function showResult(ok, msg) {
+                result.textContent = msg;
+                result.classList.remove('hidden', 'bg-emerald-900/50', 'text-emerald-300', 'bg-red-900/50', 'text-red-300');
+                result.classList.add(...(ok ? ['bg-emerald-900/50', 'text-emerald-300'] : ['bg-red-900/50', 'text-red-300']));
+            }
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                btn.disabled = true;
+                btnText.textContent = 'Wysyłanie...';
+                result.classList.add('hidden');
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: new FormData(form)
+                    });
+                    const data = await response.json();
+                    if (response.ok && data.success) {
+                        showResult(true, 'Dziękujemy! Wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe.');
+                        form.reset();
+                    } else {
+                        showResult(false, 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+                    }
+                } catch (err) {
+                    showResult(false, 'Błąd połączenia. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+                } finally {
+                    btn.disabled = false;
+                    btnText.textContent = defaultText;
+                }
+            });
+        })();
     </script>
 
 </body>
