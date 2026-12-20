@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Biper</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Czcionki Google Fonts: Nunito Sans + Poppins (Geometric Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Nunito Sans', sans-serif; 
+        }
+
+        .font-geometric {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Wymuszenie zaokrąglenia na wszystkich obrazach w galerii i lightboxie */
+        #galeria img, #lightbox img {
+            border-radius: 1rem !important; /* 16px zaokrąglenia */
+            overflow: hidden !important;
+        }
+
+        /* Animacja slajdera w tle nagłówka */
+        .hero-bg-slider {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideAnimation 24s infinite ease-in-out;
+        }
+
+        .hero-slide:nth-child(1) { background-image: url('8.jpg'), url('8.jpeg'); animation-delay: 0s; }
+        .hero-slide:nth-child(2) { background-image: url('26.jpg'), url('26.jpeg'); animation-delay: 6s; }
+        .hero-slide:nth-child(3) { background-image: url('15.jpg'), url('15.jpeg'); animation-delay: 12s; }
+        .hero-slide:nth-child(4) { background-image: url('19.jpg'), url('19.jpeg'); animation-delay: 18s; }
+
+        @keyframes slideAnimation {
+            0% { opacity: 0; transform: scale(1); }
+            5% { opacity: 1; }
+            25% { opacity: 1; }
+            30% { opacity: 0; transform: scale(1.05); }
+            100% { opacity: 0; transform: scale(1); }
+        }
+
+        /* Gradientowe winietowanie krawędzi i narożników */
+        .vignette-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(0,0,0,0) 45%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0.75) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+    <!-- NAWIGACJA -->
+    <nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo i Nazwa -->
+                <a href="#" class="flex items-center gap-4 group">
+                    <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="h-16 w-16 object-contain rounded-full shadow-sm group-hover:scale-105 transition duration-300">
+                    <div>
+                        <span class="text-2xl font-bold tracking-tight text-stone-900 block leading-none font-geometric">Camp Biper</span>
+                    </div>
+                </a>
+
+                <!-- Linki menu -->
+                <div class="hidden md:flex items-center space-x-8 text-stone-700 font-semibold">
+                    <a href="#o-nas" class="hover:text-emerald-700 transition">O nas</a>
+                    <a href="#cennik" class="hover:text-emerald-700 transition">Cennik</a>
+                    <a href="#galeria" class="hover:text-emerald-700 transition">Galeria</a>
+                    <a href="#kontakt" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-full font-bold transition shadow-md hover:shadow-lg">Rezerwuj</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative text-white py-12 md:py-16 overflow-hidden min-h-[60vh] flex items-center justify-center">
+        <!-- Slajder ze zdjęciami w tle -->
+        <div class="hero-bg-slider">
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+        </div>
+        
+        <!-- Płynne winietowanie krawędzi i narożników -->
+        <div class="vignette-overlay"></div>
+
+        <div class="relative z-20 max-w-5xl mx-auto px-4 text-center flex flex-col items-center justify-center">
+            <!-- Wyśrodkowane Logo w białym okręgu -->
+            <div class="w-52 h-52 md:w-64 md:h-64 bg-white rounded-full p-3 shadow-2xl mb-6 flex items-center justify-center border-4 border-white/40 hover:scale-105 transition duration-300">
+                <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper" class="w-full h-full object-contain rounded-full">
+            </div>
+            
+            <!-- Nagłówek w czcionce Geometric Sans-Serif Bold/Heavy -->
+            <h1 class="font-geometric text-3xl md:text-5xl font-black tracking-tight mb-4 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)]">Wypoczynek w sercu natury</h1>
+            <p class="text-base md:text-lg text-stone-100 max-w-2xl mb-6 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-semibold">
+                3 hektary prywatnego terenu, stawy, lasy i cisza. Idealne miejsce na kamper, przyczepę lub namiot.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
+                <a href="#kontakt" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3.5 rounded-xl font-extrabold text-base transition shadow-xl text-center">Zarezerwuj miejsce</a>
+                <a href="#galeria" class="bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/40 px-8 py-3.5 rounded-xl font-extrabold text-base transition text-center shadow-lg">Zobacz galerię</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- O NAS + MAPA GOOGLE MAPS -->
+    <section id="o-nas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                
+                <!-- LEWA KOLUMNA: NAGŁÓWEK + OPIS -->
+                <div class="text-stone-600 space-y-4 leading-relaxed font-medium flex flex-col justify-between">
+                    
+                    <!-- NAGŁÓWEK W LEWEJ KOLUMNIE -->
+                    <div>
+                        <span class="text-emerald-700 font-bold uppercase tracking-wider text-sm">Odkryj Camp Biper</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mt-2 font-geometric leading-tight">Twoja oaza spokoju na 3 hektarach prywatnej natury</h2>
+                    </div>
+
+                    <!-- TREŚĆ OPISU -->
+                    <p>
+                        Cześć! Mam na imię Piotr, mam 42 lata, jestem ojcem dwójki dzieci i właścicielem Camp Biper. Mieszkam tutaj, na terenie posesji, więc zawsze jestem w pobliżu i chętnie pomogę, jeśli podczas pobytu będzicie czegoś potrzebować. Stworzyłem to miejsce, ponieważ chciałem podzielić się kawałkiem natury, który sam bardzo lubię – spokojną, otwartą przestrzenią, w której można zwolnić, oderwać się od codziennego pośpiechu i po prostu spędzić czas na świeżym powietrzu.
+                    </p>
+                    <p>
+                        Zawodowo zajmuję się projektowaniem i modelowaniem 3D. Lubię tworzyć, pracować z technologią, a jednocześnie spędzać czas na zewnątrz i dbać o teren wokół mojego domu.
+                    </p>
+                    <p>
+                        Nie prowadzę tradycyjnego kempingu. Zależy mi na tym, aby Camp Biper pozostał spokojnym i naturalnym miejscem, w którym goście mają dużo swobody i prywatności. Niezależnie od tego, czy przyjeżdżacie na krótki postój kamperem, na weekend z namiotem, czy po prostu chcecie spędzić trochę czasu blisko natury – jesteście tutaj mile widziani i możecie czuć się jak u siebie.
+                    </p>
+                    <p>
+                        Ponieważ mieszkam na miejscu, zawsze chętnie podpowiem, co warto zobaczyć w okolicy, pomogę odnaleźć się w terenie albo po prostu porozmawiam, jeśli będzicie mieli na to ochotę.
+                    </p>
+                    <p class="font-bold text-stone-800 pt-2">
+                        Do zobaczenia w Camp Biper!
+                    </p>
+
+                    <!-- STATYSTYKI W LEWEJ KOLUMNIE -->
+                    <div class="grid grid-cols-2 gap-4 border-t border-stone-100 pt-6 mt-6">
+                        <div>
+                            <span class="block text-3xl font-black text-emerald-800 font-geometric">3 ha</span>
+                            <span class="text-sm text-stone-500 font-bold">Prywatnego terenu</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-black text-emerald-800 font-geometric">100%</span>
+                            <span class="text-sm text-stone-500 font-bold">Bliskości z naturą</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRAWA KOLUMNA: MAPA GOOGLE -->
+                <div class="flex flex-col justify-end h-full">
+                    <div class="relative w-full h-full min-h-[400px] rounded-2xl overflow-hidden shadow-2xl border-2 border-stone-200">
+                        <iframe 
+                            class="w-full h-full border-0 absolute inset-0"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2464.385419914846!2d19.3453232!3d51.8449494!2m3!1f0!2f39.44!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471bb441e8dcd501%3A0x89de8fb9aa11993!2zQnJ1xbx5Y3prYSBNYcWCYSAySiwgOTUtMDcwIEJydcW8eWN6a2EgTWHFgmE!5e1!3m2!1spl!2spl!4v1710000000000!5m2!1spl!2spl" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        
+                        <a href="https://www.google.com/maps/place/Bru%C5%BCyczka+Ma%C5%82a+2J,+95-070+Bru%C5%BCyczka+Ma%C5%82a/@51.8441457,19.3477261,143a,35y,39.44t/data=!3m1!1e3!4m15!1m8!3m7!1s0x471bb46a71b458d3:0x261ad6652e202d2c!2zQnJ1xbx5Y3prYSBNYcWCYSAyLCA9NS0wNzAgQnJ1xbx5Y3prYSBNYcWCYQ!3b1!8m2!3d51.8459617!4d19.3464192!16s%2Fg%2F11j_1m_dkq!3m5!1s0x471bb441e8dcd501:0x89de8fb9aa11993!8m2!3d51.8449494!4d19.3478982!16s%2Fg%2F11h9ypsf0c?hl=pl-PL&entry=ttu" 
+                           target="_blank" 
+                           class="absolute bottom-4 right-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2 backdrop-blur-sm z-10">
+                            📍 Otwórz w Google Maps 3D
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CENNIK I UDOGODNIENIA -->
+    <section id="cennik" class="py-20 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric">Cennik i wyposażenie</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto font-semibold">Przejrzyste zasady i komfortowe warunki pobytu.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                
+                <!-- KARTA CENNIKA -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric text-center">Cena za dobę:</h3>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-center">
+                            
+                            <!-- 1) Samochód -->
+                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-3xl mb-2">🚗</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase">Samochód</span>
+                                <span class="text-xl font-black text-emerald-700 mt-1">20 zł</span>
+                            </div>
+
+                            <!-- 2) Kamper -->
+                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-3xl mb-2">🚐</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase">Kamper</span>
+                                <span class="text-xl font-black text-emerald-700 mt-1">40 zł</span>
+                            </div>
+
+                            <!-- 3) Przyczepa -->
+                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-3xl mb-2">🛞</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase">Przyczepa</span>
+                                <span class="text-xl font-black text-emerald-700 mt-1">20 zł</span>
+                            </div>
+
+                            <!-- 4) Namiot -->
+                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-3xl mb-2">⛺</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase">Namiot</span>
+                                <span class="text-xl font-black text-emerald-700 mt-1">10 zł</span>
+                            </div>
+
+                            <!-- 5) Osoba dorosła / Dziecko > 3 lat -->
+                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-3xl mb-2">👤</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase">Osoba dorosła lub dziecko > 3 lat</span>
+                                <span class="text-xl font-black text-emerald-700 mt-1">10 zł</span>
+                            </div>
+
+                            <!-- 6) Zwierzę -->
+                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-3xl mb-2">🐶</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase">Zwierzę</span>
+                                <span class="text-xl font-black text-emerald-700 mt-1">5 zł</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UDOGODNIENIA I ZASADY -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric">Dostępne udogodnienia</h3>
+                        
+                        <ul class="space-y-4 text-stone-600 font-medium text-sm mb-6">
+                            <li class="flex items-center gap-3">
+                                <span class="text-xl">🛡️</span> Bezpłatne anulowanie rezerwacji
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="text-xl">⚡</span> Dostęp do prądu – 10 zł
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="text-xl">🚰</span> Napełnienie wody – 5 zł
+                            </li>
+                            <li class="flex items-center gap-3 text-stone-800 font-bold">
+                                <span class="text-xl">🗑️</span> Śmietniki na terenie posesji
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-stone-100 pt-6">
+                        <h4 class="font-bold text-stone-900 mb-2">Dojazd i zasady</h4>
+                        <ul class="space-y-2 text-stone-500 text-xs leading-relaxed">
+                            <li>• Godziny zameldowania: od 12:00 do 21:00</li>
+                            <li>• Godziny wymeldowania: do 12:00</li>
+                            <li>• Cisza nocna i poszanowanie natury obowiązują cały czas.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA ZDJĘĆ -->
+    <section id="galeria" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric">Galeria Camp Biper</h2>
+                <p class="text-stone-600 font-semibold">Odkryj 3 hektary prywatnej natury – lasy, stawy, urokliwe ścieżki i przestronne polany postojowe.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="1.jpg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Widok z lotu ptaka na Camp Biper" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Widok z lotu ptaka na Camp Biper</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="2.jpg" onerror="this.onerror=null; this.src='2.jpeg';" alt="Droga wjazdowa od strony kempingu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Droga wjazdowa od strony kempingu</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="3.jpg" onerror="this.onerror=null; this.src='3.jpeg';" alt="Słoneczny horyzont Camp Biper" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Słoneczny horyzont Camp Biper</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="4.jpg" onerror="this.onerror=null; this.src='4.jpeg';" alt="Oczko wodne z rzęsą wodną" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Oczko wodne z rzęsą wodną</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="5.jpg" onerror="this.onerror=null; this.src='5.jpeg';" alt="Zadbane parcelowane łąki" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zadbane parcelowane łąki</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="6.jpg" onerror="this.onerror=null; this.src='6.jpeg';" alt="Spokojna droga dojazdowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Spokojna droga dojazdowa</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="7.jpg" onerror="this.onerror=null; this.src='7.jpeg';" alt="Spokojny zakątek wypoczynkowy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Spokojny zakątek wypoczynkowy</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="8.jpg" onerror="this.onerror=null; this.src='8.jpeg';" alt="Zielona polana ze starodrzewem" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zielona polana ze starodrzewem</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="9.jpg" onerror="this.onerror=null; this.src='9.jpeg';" alt="Duże parcele dla kamperów" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Duże parcele dla kamperów</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="10.jpg" onerror="this.onerror=null; this.src='10.jpeg';" alt="Malownicze oczko wodne" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Malownicze oczko wodne</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="11.jpg" onerror="this.onerror=null; this.src='11.jpeg';" alt="Zadbana infrastruktura posesji" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zadbana infrastruktura posesji</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="12.jpg" onerror="this.onerror=null; this.src='12.jpeg';" alt="Cicha polana na uboczu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Cicha polana na uboczu</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="13.jpg" onerror="this.onerror=null; this.src='13.jpeg';" alt="Słoneczna polana dla kamperów" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Słoneczna polana dla kamperów</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="14.jpg" onerror="this.onerror=null; this.src='14.jpeg';" alt="Bujna przyroda wokół stawu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Bujna przyroda wokół stawu</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="15.jpg" onerror="this.onerror=null; this.src='15.jpeg';" alt="Strefa relaksu pod dębami" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Strefa relaksu pod dębami</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="16.jpg" onerror="this.onerror=null; this.src='16.jpeg';" alt="Prywatne ścieżki leśne" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Prywatne ścieżki leśne</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="17.jpg" onerror="this.onerror=null; this.src='17.jpeg';" alt="Przestronne zielone pola" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Przestronne zielone pola</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="18.jpg" onerror="this.onerror=null; this.src='18.jpeg';" alt="Urokliwy wjazd do Camp Biper" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Urokliwy wjazd do Camp Biper</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="19.jpg" onerror="this.onerror=null; this.src='19.jpeg';" alt="Przestronna polana postojowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Przestronna polana postojowa</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="20.jpg" onerror="this.onerror=null; this.src='20.jpeg';" alt="Wykoszone ścieżki pośród natury" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Wykoszone ścieżki pośród natury</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="21.jpg" onerror="this.onerror=null; this.src='21.jpeg';" alt="Oczko wodne i dzika przyroda" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Oczko wodne i dzika przyroda</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="22.jpg" onerror="this.onerror=null; this.src='22.jpeg';" alt="Mieszkańcy naszego stawu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Mieszkańcy naszego stawu</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="23.jpg" onerror="this.onerror=null; this.src='23.jpeg';" alt="Swojski krajobraz łąkowy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Swojski krajobraz łąkowy</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="24.jpg" onerror="this.onerror=null; this.src='24.jpeg';" alt="Zadbane, zacienione parcele" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zadbane, zacienione parcele</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="25.jpg" onerror="this.onerror=null; this.src='25.jpeg';" alt="Klimatyczna przestrzeń do odpoczynku" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Klimatyczna przestrzeń do odpoczynku</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="26.jpg" onerror="this.onerror=null; this.src='26.jpeg';" alt="Główna polana kempingowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Główna polana kempingowa</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="27.jpg" onerror="this.onerror=null; this.src='27.jpeg';" alt="Malownicza droga dojazdowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Malownicza droga dojazdowa</div>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
+                    <img src="28.jpg" onerror="this.onerror=null; this.src='28.jpeg';" alt="Otwarta przestrzeń pod lasem" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Otwarta przestrzeń pod lasem</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL (Powiększanie zdjęć) -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm" onclick="closeLightbox(event)">
+        <!-- Przycisk X w prawym górnym rogu -->
+        <button class="absolute top-6 right-8 text-white text-4xl font-black hover:text-emerald-400 transition cursor-pointer z-50 select-none" onclick="forceCloseLightbox()">&times;</button>
+        
+        <!-- Kontener na powiększone zdjęcie -->
+        <div class="relative max-w-[90vw] max-h-[90vh] flex flex-col items-center justify-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-[85vw] max-h-[80vh] object-contain shadow-2xl">
+            <div id="lightbox-caption" class="mt-4 text-center text-white text-lg font-bold"></div>
+        </div>
+    </div>
+
+    <!-- KONTAKT / REZERWACJA -->
+    <section id="kontakt" class="py-20 bg-stone-900 text-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="w-32 h-32 mx-auto mb-6 rounded-full border-2 border-emerald-500 shadow-lg object-contain bg-white p-1">
+                <h2 class="text-3xl sm:text-4xl font-black mb-4 font-geometric">Skontaktuj się z nami</h2>
+                <p class="text-stone-400 font-semibold">Masz pytania lub chcesz zarezerwować miejsce? Wyślij wiadomość lub zadzwoń!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                
+                <!-- Informacje kontaktowe -->
+                <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-6">
+                    <h3 class="text-xl font-bold text-emerald-400 mb-4 font-geometric">Dane kontaktowe</h3>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">📞</div>
+                        <div>
+                            <span class="text-xs text-stone-400 block uppercase font-bold">Telefon</span>
+                            <a href="tel:609779360" class="text-xl font-extrabold text-white hover:text-emerald-400 transition">609 779 360</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 border-t border-stone-700/60 pt-6">
+                        <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">✉️</div>
+                        <div>
+                            <span class="text-xs text-stone-400 block uppercase font-bold">E-mail</span>
+                            <a href="mailto:biperson@gmail.com" class="text-xl font-extrabold text-white hover:text-emerald-400 transition">biperson@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 border-t border-stone-700/60 pt-6">
+                        <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">📍</div>
+                        <div>
+                            <span class="text-xs text-stone-400 block uppercase font-bold">Adres</span>
+                            <span class="text-base font-semibold text-stone-200">Brużyczka Mała 2J, 95-070 Aleksandrów Łódzki</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formularz kontaktowy -->
+                <form action="mailto:biperson@gmail.com" method="post" enctype="text/plain" class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-4">
+                    <h3 class="text-xl font-bold text-emerald-400 mb-2 font-geometric">Wyślij szybką wiadomość</h3>
+                    
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Imię i Nazwisko</label>
+                        <input type="text" name="Imię i nazwisko" required placeholder="np. Jan Kowalski" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Numer telefonu / E-mail</label>
+                        <input type="text" name="Kontakt" required placeholder="Twój telefon lub mail" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Wiadomość / Zapytanie o termin</label>
+                        <textarea name="Wiadomość" rows="4" required placeholder="Dzień dobry, chciałbym zapytać o rezerwację miejsca..." class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                        <span>✉️</span> Wyślij wiadomość mailową
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STOPKA -->
+    <footer class="bg-stone-950 text-stone-500 py-8 text-center text-sm border-t border-stone-800 font-semibold">
+        <p>&copy; 2026 Camp Biper. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+
+    <!-- SKRYPT LIGHTBOX -->
+    <script>
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const caption = element.querySelector('div').innerText;
+            
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            lightboxImg.src = img.src;
+            lightboxCaption.innerText = caption;
+            
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event.target.id === 'lightbox') {
+                forceCloseLightbox();
+            }
+        }
+
+        function forceCloseLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                forceCloseLightbox();
+            }
+        });
+    </script>
+
+</body>
+</html>
