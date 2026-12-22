@@ -74,19 +74,56 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo i Nazwa -->
-                <a href="#" class="flex items-center gap-4 group">
-                    <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="h-16 w-16 object-contain rounded-full shadow-sm group-hover:scale-105 transition duration-300">
+                <a href="#" class="flex items-center gap-3 sm:gap-4 group">
+                    <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="h-14 w-14 sm:h-16 sm:w-16 object-contain rounded-full shadow-sm group-hover:scale-105 transition duration-300">
                     <div>
-                        <span class="text-2xl font-bold tracking-tight text-stone-900 block leading-none font-geometric">Camp Biper</span>
+                        <span class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 block leading-none font-geometric">Camp Biper</span>
                     </div>
                 </a>
 
-                <!-- Linki menu -->
-                <div class="hidden md:flex items-center space-x-8 text-stone-700 font-semibold">
-                    <a href="#o-nas" class="hover:text-emerald-700 transition">O nas</a>
-                    <a href="#cennik" class="hover:text-emerald-700 transition">Cennik</a>
-                    <a href="#galeria" class="hover:text-emerald-700 transition">Galeria</a>
-                    <a href="#kontakt" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-full font-bold transition shadow-md hover:shadow-lg">Rezerwuj</a>
+                <!-- Linki menu + Wybór języka w prawym górnym rogu -->
+                <div class="flex items-center gap-3 md:gap-8">
+                    <div class="hidden md:flex items-center space-x-8 text-stone-700 font-semibold">
+                        <a href="#o-nas" class="hover:text-emerald-700 transition" data-i18n="nav_about">O nas</a>
+                        <a href="#cennik" class="hover:text-emerald-700 transition" data-i18n="nav_pricing">Cennik</a>
+                        <a href="#galeria" class="hover:text-emerald-700 transition" data-i18n="nav_gallery">Galeria</a>
+                        <a href="#kontakt" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-full font-bold transition shadow-md hover:shadow-lg" data-i18n="nav_book">Rezerwuj</a>
+                    </div>
+
+                    <!-- Przełącznik języka (tylko skrót kraju) -->
+                    <div class="relative" id="lang-switcher">
+                        <button type="button" id="lang-btn" onclick="toggleLangMenu()" aria-expanded="false" aria-haspopup="true"
+                                class="flex items-center gap-2 bg-stone-100 hover:bg-stone-200/80 border border-stone-200 text-stone-800 px-3.5 py-2 rounded-full font-bold text-sm transition shadow-sm cursor-pointer">
+                            <span id="lang-current-code" class="uppercase tracking-wide">PL</span>
+                            <svg class="w-4 h-4 text-stone-500 transition-transform duration-200" id="lang-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+
+                        <div id="lang-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-2xl shadow-xl border border-stone-200 py-1.5 z-50 overflow-hidden">
+                            <button type="button" onclick="setLanguage('pl')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="pl">
+                                <span class="text-xs font-extrabold w-5 text-stone-400">PL</span> Polski
+                            </button>
+                            <button type="button" onclick="setLanguage('en')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="en">
+                                <span class="text-xs font-extrabold w-5 text-stone-400">EN</span> English
+                            </button>
+                            <button type="button" onclick="setLanguage('cs')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="cs">
+                                <span class="text-xs font-extrabold w-5 text-stone-400">CS</span> Čeština
+                            </button>
+                            <button type="button" onclick="setLanguage('de')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="de">
+                                <span class="text-xs font-extrabold w-5 text-stone-400">DE</span> Deutsch
+                            </button>
+                            <button type="button" onclick="setLanguage('sk')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="sk">
+                                <span class="text-xs font-extrabold w-5 text-stone-400">SK</span> Slovenčina
+                            </button>
+                            <button type="button" onclick="setLanguage('nl')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="nl">
+                                <span class="text-xs font-extrabold w-5 text-stone-400">NL</span> Nederlands
+                            </button>
+                            <button type="button" onclick="setLanguage('it')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="it">
+                                <span class="text-xs font-extrabold w-5 text-stone-400">IT</span> Italiano
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -112,13 +149,13 @@
             </div>
             
             <!-- Nagłówek w czcionce Geometric Sans-Serif Bold/Heavy -->
-            <h1 class="font-geometric text-3xl md:text-5xl font-black tracking-tight mb-4 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)]">Wypoczynek w sercu natury</h1>
-            <p class="text-base md:text-lg text-stone-100 max-w-2xl mb-6 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-semibold">
+            <h1 class="font-geometric text-3xl md:text-5xl font-black tracking-tight mb-4 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)]" data-i18n="hero_title">Wypoczynek w sercu natury</h1>
+            <p class="text-base md:text-lg text-stone-100 max-w-2xl mb-6 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-semibold" data-i18n="hero_subtitle">
                 3 hektary prywatnego terenu, stawy, lasy i cisza. Idealne miejsce na kamper, przyczepę lub namiot.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
-                <a href="#kontakt" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3.5 rounded-xl font-extrabold text-base transition shadow-xl text-center">Zarezerwuj miejsce</a>
-                <a href="#galeria" class="bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/40 px-8 py-3.5 rounded-xl font-extrabold text-base transition text-center shadow-lg">Zobacz galerię</a>
+                <a href="#kontakt" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3.5 rounded-xl font-extrabold text-base transition shadow-xl text-center" data-i18n="hero_cta_book">Zarezerwuj miejsce</a>
+                <a href="#galeria" class="bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/40 px-8 py-3.5 rounded-xl font-extrabold text-base transition text-center shadow-lg" data-i18n="hero_cta_gallery">Zobacz galerię</a>
             </div>
         </div>
     </section>
@@ -134,24 +171,24 @@
                     
                     <!-- NAGŁÓWEK W LEWEJ KOLUMNIE -->
                     <div>
-                        <span class="text-emerald-700 font-bold uppercase tracking-wider text-sm">Odkryj Camp Biper</span>
-                        <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mt-2 font-geometric leading-tight">Twoja oaza spokoju na 3 hektarach prywatnej natury</h2>
+                        <span class="text-emerald-700 font-bold uppercase tracking-wider text-sm" data-i18n="about_eyebrow">Odkryj Camp Biper</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mt-2 font-geometric leading-tight" data-i18n="about_title">Twoja oaza spokoju na 3 hektarach prywatnej natury</h2>
                     </div>
 
                     <!-- TREŚĆ OPISU -->
-                    <p>
-                        Cześć! Mam na imię Piotr, mam 42 lata, jestem ojcem dwójki dzieci i właścicielem Camp Biper. Mieszkam tutaj, na terenie posesji, więc zawsze jestem w pobliżu i chętnie pomogę, jeśli podczas pobytu będzicie czegoś potrzebować. Stworzyłem to miejsce, ponieważ chciałem podzielić się kawałkiem natury, który sam bardzo lubię – spokojną, otwartą przestrzenią, w której można zwolnić, oderwać się od codziennego pośpiechu i po prostu spędzić czas na świeżym powietrzu.
+                    <p data-i18n="about_p1">
+                        Cześć! Mam na imię Piotr, mam 42 lata, jestem ojcem dwójki dzieci i właścicielem Camp Biper. Mieszkam tutaj, na terenie posesji, więc zawsze jestem w pobliżu i chętnie pomogę, jeśli podczas pobytu będziecie czegoś potrzebować. Stworzyłem to miejsce, ponieważ chciałem podzielić się kawałkiem natury, który sam bardzo lubię – spokojną, otwartą przestrzenią, w której można zwolnić, oderwać się od codziennego pośpiechu i po prostu spędzić czas na świeżym powietrzu.
                     </p>
-                    <p>
+                    <p data-i18n="about_p2">
                         Zawodowo zajmuję się projektowaniem i modelowaniem 3D. Lubię tworzyć, pracować z technologią, a jednocześnie spędzać czas na zewnątrz i dbać o teren wokół mojego domu.
                     </p>
-                    <p>
+                    <p data-i18n="about_p3">
                         Nie prowadzę tradycyjnego kempingu. Zależy mi na tym, aby Camp Biper pozostał spokojnym i naturalnym miejscem, w którym goście mają dużo swobody i prywatności. Niezależnie od tego, czy przyjeżdżacie na krótki postój kamperem, na weekend z namiotem, czy po prostu chcecie spędzić trochę czasu blisko natury – jesteście tutaj mile widziani i możecie czuć się jak u siebie.
                     </p>
-                    <p>
-                        Ponieważ mieszkam na miejscu, zawsze chętnie podpowiem, co warto zobaczyć w okolicy, pomogę odnaleźć się w terenie albo po prostu porozmawiam, jeśli będzicie mieli na to ochotę.
+                    <p data-i18n="about_p4">
+                        Ponieważ mieszkam na miejscu, zawsze chętnie podpowiem, co warto zobaczyć w okolicy, pomogę odnaleźć się w terenie albo po prostu porozmawiam, jeśli będziecie mieli na to ochotę.
                     </p>
-                    <p class="font-bold text-stone-800 pt-2">
+                    <p class="font-bold text-stone-800 pt-2" data-i18n="about_p5">
                         Do zobaczenia w Camp Biper!
                     </p>
 
@@ -159,11 +196,11 @@
                     <div class="grid grid-cols-2 gap-4 border-t border-stone-100 pt-6 mt-6">
                         <div>
                             <span class="block text-3xl font-black text-emerald-800 font-geometric">3 ha</span>
-                            <span class="text-sm text-stone-500 font-bold">Prywatnego terenu</span>
+                            <span class="text-sm text-stone-500 font-bold" data-i18n="stat_area">Prywatnego terenu</span>
                         </div>
                         <div>
                             <span class="block text-3xl font-black text-emerald-800 font-geometric">100%</span>
-                            <span class="text-sm text-stone-500 font-bold">Bliskości z naturą</span>
+                            <span class="text-sm text-stone-500 font-bold" data-i18n="stat_nature">Bliskości z naturą</span>
                         </div>
                     </div>
                 </div>
@@ -181,7 +218,8 @@
                         
                         <a href="https://www.google.com/maps/place/Bru%C5%BCyczka+Ma%C5%82a+2J,+95-070+Bru%C5%BCyczka+Ma%C5%82a/@51.8441457,19.3477261,143a,35y,39.44t/data=!3m1!1e3!4m15!1m8!3m7!1s0x471bb46a71b458d3:0x261ad6652e202d2c!2zQnJ1xbx5Y3prYSBNYcWCYSAyLCA9NS0wNzAgQnJ1xbx5Y3prYSBNYcWCYQ!3b1!8m2!3d51.8459617!4d19.3464192!16s%2Fg%2F11j_1m_dkq!3m5!1s0x471bb441e8dcd501:0x89de8fb9aa11993!8m2!3d51.8449494!4d19.3478982!16s%2Fg%2F11h9ypsf0c?hl=pl-PL&entry=ttu" 
                            target="_blank" 
-                           class="absolute bottom-4 right-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2 backdrop-blur-sm z-10">
+                           class="absolute bottom-4 right-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2 backdrop-blur-sm z-10"
+                           data-i18n="map_btn">
                             📍 Otwórz w Google Maps 3D
                         </a>
                     </div>
@@ -196,8 +234,8 @@
     <section id="cennik" class="py-20 bg-stone-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric">Cennik i wyposażenie</h2>
-                <p class="text-stone-600 max-w-2xl mx-auto font-semibold">Przejrzyste zasady i komfortowe warunki pobytu.</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric" data-i18n="pricing_title">Cennik i wyposażenie</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto font-semibold" data-i18n="pricing_subtitle">Przejrzyste zasady i komfortowe warunki pobytu.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
@@ -205,49 +243,49 @@
                 <!-- KARTA CENNIKA -->
                 <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between">
                     <div>
-                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric text-center">Cena za dobę:</h3>
+                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric text-center" data-i18n="pricing_per_night">Cena za dobę:</h3>
                         
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-center">
                             
                             <!-- 1) Samochód -->
                             <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
                                 <span class="text-3xl mb-2">🚗</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase">Samochód</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_car">Samochód</span>
                                 <span class="text-xl font-black text-emerald-700 mt-1">20 zł</span>
                             </div>
 
                             <!-- 2) Kamper -->
                             <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
                                 <span class="text-3xl mb-2">🚐</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase">Kamper</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_camper">Kamper</span>
                                 <span class="text-xl font-black text-emerald-700 mt-1">40 zł</span>
                             </div>
 
                             <!-- 3) Przyczepa -->
                             <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
                                 <span class="text-3xl mb-2">🛞</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase">Przyczepa</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_trailer">Przyczepa</span>
                                 <span class="text-xl font-black text-emerald-700 mt-1">20 zł</span>
                             </div>
 
                             <!-- 4) Namiot -->
                             <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
                                 <span class="text-3xl mb-2">⛺</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase">Namiot</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_tent">Namiot</span>
                                 <span class="text-xl font-black text-emerald-700 mt-1">10 zł</span>
                             </div>
 
                             <!-- 5) Osoba dorosła / Dziecko > 3 lat -->
                             <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
                                 <span class="text-3xl mb-2">👤</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase">Osoba dorosła lub dziecko > 3 lat</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_person">Osoba dorosła lub dziecko > 3 lat</span>
                                 <span class="text-xl font-black text-emerald-700 mt-1">10 zł</span>
                             </div>
 
                             <!-- 6) Zwierzę -->
                             <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
                                 <span class="text-3xl mb-2">🐶</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase">Zwierzę</span>
+                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_pet">Zwierzę</span>
                                 <span class="text-xl font-black text-emerald-700 mt-1">5 zł</span>
                             </div>
 
@@ -258,30 +296,30 @@
                 <!-- UDOGODNIENIA I ZASADY -->
                 <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between space-y-6">
                     <div>
-                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric">Dostępne udogodnienia</h3>
+                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric" data-i18n="amenities_title">Dostępne udogodnienia</h3>
                         
                         <ul class="space-y-4 text-stone-600 font-medium text-sm mb-6">
                             <li class="flex items-center gap-3">
-                                <span class="text-xl">🛡️</span> Bezpłatne anulowanie rezerwacji
+                                <span class="text-xl">🛡️</span> <span data-i18n="amenity_cancel">Bezpłatne anulowanie rezerwacji</span>
                             </li>
                             <li class="flex items-center gap-3">
-                                <span class="text-xl">⚡</span> Dostęp do prądu – 10 zł
+                                <span class="text-xl">⚡</span> <span data-i18n="amenity_power">Dostęp do prądu – 10 zł</span>
                             </li>
                             <li class="flex items-center gap-3">
-                                <span class="text-xl">🚰</span> Napełnienie wody – 5 zł
+                                <span class="text-xl">🚰</span> <span data-i18n="amenity_water">Napełnienie wody – 5 zł</span>
                             </li>
                             <li class="flex items-center gap-3 text-stone-800 font-bold">
-                                <span class="text-xl">🗑️</span> Śmietniki na terenie posesji
+                                <span class="text-xl">🗑️</span> <span data-i18n="amenity_bins">Śmietniki na terenie posesji</span>
                             </li>
                         </ul>
                     </div>
 
                     <div class="border-t border-stone-100 pt-6">
-                        <h4 class="font-bold text-stone-900 mb-2">Dojazd i zasady</h4>
+                        <h4 class="font-bold text-stone-900 mb-2" data-i18n="rules_title">Dojazd i zasady</h4>
                         <ul class="space-y-2 text-stone-500 text-xs leading-relaxed">
-                            <li>• Godziny zameldowania: od 12:00 do 21:00</li>
-                            <li>• Godziny wymeldowania: do 12:00</li>
-                            <li>• Cisza nocna i poszanowanie natury obowiązują cały czas.</li>
+                            <li data-i18n="rule_checkin">• Godziny zameldowania: od 12:00 do 21:00</li>
+                            <li data-i18n="rule_checkout">• Godziny wymeldowania: do 12:00</li>
+                            <li data-i18n="rule_quiet">• Cisza nocna i poszanowanie natury obowiązują cały czas.</li>
                         </ul>
                     </div>
                 </div>
@@ -294,150 +332,150 @@
     <section id="galeria" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric">Galeria Camp Biper</h2>
-                <p class="text-stone-600 font-semibold">Odkryj 3 hektary prywatnej natury – lasy, stawy, urokliwe ścieżki i przestronne polany postojowe.</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric" data-i18n="gallery_title">Galeria Camp Biper</h2>
+                <p class="text-stone-600 font-semibold" data-i18n="gallery_subtitle">Odkryj 3 hektary prywatnej natury – lasy, stawy, urokliwe ścieżki i przestronne polany postojowe.</p>
             </div>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="1.jpg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Widok z lotu ptaka na Camp Biper" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Widok z lotu ptaka na Camp Biper</div>
+                    <img src="1.jpg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Widok z lotu ptaka na Camp Biper" data-i18n-alt="gal_1" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_1">Widok z lotu ptaka na Camp Biper</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="2.jpg" onerror="this.onerror=null; this.src='2.jpeg';" alt="Droga wjazdowa od strony kempingu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Droga wjazdowa od strony kempingu</div>
+                    <img src="2.jpg" onerror="this.onerror=null; this.src='2.jpeg';" alt="Droga wjazdowa od strony kempingu" data-i18n-alt="gal_2" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_2">Droga wjazdowa od strony kempingu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="3.jpg" onerror="this.onerror=null; this.src='3.jpeg';" alt="Słoneczny horyzont Camp Biper" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Słoneczny horyzont Camp Biper</div>
+                    <img src="3.jpg" onerror="this.onerror=null; this.src='3.jpeg';" alt="Słoneczny horyzont Camp Biper" data-i18n-alt="gal_3" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_3">Słoneczny horyzont Camp Biper</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="4.jpg" onerror="this.onerror=null; this.src='4.jpeg';" alt="Oczko wodne z rzęsą wodną" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Oczko wodne z rzęsą wodną</div>
+                    <img src="4.jpg" onerror="this.onerror=null; this.src='4.jpeg';" alt="Oczko wodne z rzęsą wodną" data-i18n-alt="gal_4" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_4">Oczko wodne z rzęsą wodną</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="5.jpg" onerror="this.onerror=null; this.src='5.jpeg';" alt="Zadbane parcelowane łąki" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zadbane parcelowane łąki</div>
+                    <img src="5.jpg" onerror="this.onerror=null; this.src='5.jpeg';" alt="Zadbane parcelowane łąki" data-i18n-alt="gal_5" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_5">Zadbane parcelowane łąki</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="6.jpg" onerror="this.onerror=null; this.src='6.jpeg';" alt="Spokojna droga dojazdowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Spokojna droga dojazdowa</div>
+                    <img src="6.jpg" onerror="this.onerror=null; this.src='6.jpeg';" alt="Spokojna droga dojazdowa" data-i18n-alt="gal_6" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_6">Spokojna droga dojazdowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="7.jpg" onerror="this.onerror=null; this.src='7.jpeg';" alt="Spokojny zakątek wypoczynkowy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Spokojny zakątek wypoczynkowy</div>
+                    <img src="7.jpg" onerror="this.onerror=null; this.src='7.jpeg';" alt="Spokojny zakątek wypoczynkowy" data-i18n-alt="gal_7" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_7">Spokojny zakątek wypoczynkowy</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="8.jpg" onerror="this.onerror=null; this.src='8.jpeg';" alt="Zielona polana ze starodrzewem" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zielona polana ze starodrzewem</div>
+                    <img src="8.jpg" onerror="this.onerror=null; this.src='8.jpeg';" alt="Zielona polana ze starodrzewem" data-i18n-alt="gal_8" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_8">Zielona polana ze starodrzewem</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="9.jpg" onerror="this.onerror=null; this.src='9.jpeg';" alt="Duże parcele dla kamperów" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Duże parcele dla kamperów</div>
+                    <img src="9.jpg" onerror="this.onerror=null; this.src='9.jpeg';" alt="Duże parcele dla kamperów" data-i18n-alt="gal_9" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_9">Duże parcele dla kamperów</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="10.jpg" onerror="this.onerror=null; this.src='10.jpeg';" alt="Malownicze oczko wodne" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Malownicze oczko wodne</div>
+                    <img src="10.jpg" onerror="this.onerror=null; this.src='10.jpeg';" alt="Malownicze oczko wodne" data-i18n-alt="gal_10" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_10">Malownicze oczko wodne</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="11.jpg" onerror="this.onerror=null; this.src='11.jpeg';" alt="Zadbana infrastruktura posesji" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zadbana infrastruktura posesji</div>
+                    <img src="11.jpg" onerror="this.onerror=null; this.src='11.jpeg';" alt="Zadbana infrastruktura posesji" data-i18n-alt="gal_11" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_11">Zadbana infrastruktura posesji</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="12.jpg" onerror="this.onerror=null; this.src='12.jpeg';" alt="Cicha polana na uboczu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Cicha polana na uboczu</div>
+                    <img src="12.jpg" onerror="this.onerror=null; this.src='12.jpeg';" alt="Cicha polana na uboczu" data-i18n-alt="gal_12" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_12">Cicha polana na uboczu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="13.jpg" onerror="this.onerror=null; this.src='13.jpeg';" alt="Słoneczna polana dla kamperów" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Słoneczna polana dla kamperów</div>
+                    <img src="13.jpg" onerror="this.onerror=null; this.src='13.jpeg';" alt="Słoneczna polana dla kamperów" data-i18n-alt="gal_13" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_13">Słoneczna polana dla kamperów</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="14.jpg" onerror="this.onerror=null; this.src='14.jpeg';" alt="Bujna przyroda wokół stawu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Bujna przyroda wokół stawu</div>
+                    <img src="14.jpg" onerror="this.onerror=null; this.src='14.jpeg';" alt="Bujna przyroda wokół stawu" data-i18n-alt="gal_14" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_14">Bujna przyroda wokół stawu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="15.jpg" onerror="this.onerror=null; this.src='15.jpeg';" alt="Strefa relaksu pod dębami" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Strefa relaksu pod dębami</div>
+                    <img src="15.jpg" onerror="this.onerror=null; this.src='15.jpeg';" alt="Strefa relaksu pod dębami" data-i18n-alt="gal_15" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_15">Strefa relaksu pod dębami</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="16.jpg" onerror="this.onerror=null; this.src='16.jpeg';" alt="Prywatne ścieżki leśne" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Prywatne ścieżki leśne</div>
+                    <img src="16.jpg" onerror="this.onerror=null; this.src='16.jpeg';" alt="Prywatne ścieżki leśne" data-i18n-alt="gal_16" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_16">Prywatne ścieżki leśne</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="17.jpg" onerror="this.onerror=null; this.src='17.jpeg';" alt="Przestronne zielone pola" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Przestronne zielone pola</div>
+                    <img src="17.jpg" onerror="this.onerror=null; this.src='17.jpeg';" alt="Przestronne zielone pola" data-i18n-alt="gal_17" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_17">Przestronne zielone pola</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="18.jpg" onerror="this.onerror=null; this.src='18.jpeg';" alt="Urokliwy wjazd do Camp Biper" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Urokliwy wjazd do Camp Biper</div>
+                    <img src="18.jpg" onerror="this.onerror=null; this.src='18.jpeg';" alt="Urokliwy wjazd do Camp Biper" data-i18n-alt="gal_18" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_18">Urokliwy wjazd do Camp Biper</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="19.jpg" onerror="this.onerror=null; this.src='19.jpeg';" alt="Przestronna polana postojowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Przestronna polana postojowa</div>
+                    <img src="19.jpg" onerror="this.onerror=null; this.src='19.jpeg';" alt="Przestronna polana postojowa" data-i18n-alt="gal_19" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_19">Przestronna polana postojowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="20.jpg" onerror="this.onerror=null; this.src='20.jpeg';" alt="Wykoszone ścieżki pośród natury" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Wykoszone ścieżki pośród natury</div>
+                    <img src="20.jpg" onerror="this.onerror=null; this.src='20.jpeg';" alt="Wykoszone ścieżki pośród natury" data-i18n-alt="gal_20" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_20">Wykoszone ścieżki pośród natury</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="21.jpg" onerror="this.onerror=null; this.src='21.jpeg';" alt="Oczko wodne i dzika przyroda" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Oczko wodne i dzika przyroda</div>
+                    <img src="21.jpg" onerror="this.onerror=null; this.src='21.jpeg';" alt="Oczko wodne i dzika przyroda" data-i18n-alt="gal_21" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_21">Oczko wodne i dzika przyroda</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="22.jpg" onerror="this.onerror=null; this.src='22.jpeg';" alt="Mieszkańcy naszego stawu" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Mieszkańcy naszego stawu</div>
+                    <img src="22.jpg" onerror="this.onerror=null; this.src='22.jpeg';" alt="Mieszkańcy naszego stawu" data-i18n-alt="gal_22" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_22">Mieszkańcy naszego stawu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="23.jpg" onerror="this.onerror=null; this.src='23.jpeg';" alt="Swojski krajobraz łąkowy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Swojski krajobraz łąkowy</div>
+                    <img src="23.jpg" onerror="this.onerror=null; this.src='23.jpeg';" alt="Swojski krajobraz łąkowy" data-i18n-alt="gal_23" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_23">Swojski krajobraz łąkowy</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="24.jpg" onerror="this.onerror=null; this.src='24.jpeg';" alt="Zadbane, zacienione parcele" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Zadbane, zacienione parcele</div>
+                    <img src="24.jpg" onerror="this.onerror=null; this.src='24.jpeg';" alt="Zadbane, zacienione parcele" data-i18n-alt="gal_24" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_24">Zadbane, zacienione parcele</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="25.jpg" onerror="this.onerror=null; this.src='25.jpeg';" alt="Klimatyczna przestrzeń do odpoczynku" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Klimatyczna przestrzeń do odpoczynku</div>
+                    <img src="25.jpg" onerror="this.onerror=null; this.src='25.jpeg';" alt="Klimatyczna przestrzeń do odpoczynku" data-i18n-alt="gal_25" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_25">Klimatyczna przestrzeń do odpoczynku</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="26.jpg" onerror="this.onerror=null; this.src='26.jpeg';" alt="Główna polana kempingowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Główna polana kempingowa</div>
+                    <img src="26.jpg" onerror="this.onerror=null; this.src='26.jpeg';" alt="Główna polana kempingowa" data-i18n-alt="gal_26" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_26">Główna polana kempingowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="27.jpg" onerror="this.onerror=null; this.src='27.jpeg';" alt="Malownicza droga dojazdowa" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Malownicza droga dojazdowa</div>
+                    <img src="27.jpg" onerror="this.onerror=null; this.src='27.jpeg';" alt="Malownicza droga dojazdowa" data-i18n-alt="gal_27" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_27">Malownicza droga dojazdowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="28.jpg" onerror="this.onerror=null; this.src='28.jpeg';" alt="Otwarta przestrzeń pod lasem" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center">Otwarta przestrzeń pod lasem</div>
+                    <img src="28.jpg" onerror="this.onerror=null; this.src='28.jpeg';" alt="Otwarta przestrzeń pod lasem" data-i18n-alt="gal_28" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_28">Otwarta przestrzeń pod lasem</div>
                 </div>
 
             </div>
@@ -461,20 +499,20 @@
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-12">
                 <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="w-32 h-32 mx-auto mb-6 rounded-full border-2 border-emerald-500 shadow-lg object-contain bg-white p-1">
-                <h2 class="text-3xl sm:text-4xl font-black mb-4 font-geometric">Skontaktuj się z nami</h2>
-                <p class="text-stone-400 font-semibold">Masz pytania lub chcesz zarezerwować miejsce? Wyślij wiadomość lub zadzwoń!</p>
+                <h2 class="text-3xl sm:text-4xl font-black mb-4 font-geometric" data-i18n="contact_title">Skontaktuj się z nami</h2>
+                <p class="text-stone-400 font-semibold" data-i18n="contact_subtitle">Masz pytania lub chcesz zarezerwować miejsce? Wyślij wiadomość lub zadzwoń!</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 
                 <!-- Informacje kontaktowe -->
                 <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-6">
-                    <h3 class="text-xl font-bold text-emerald-400 mb-4 font-geometric">Dane kontaktowe</h3>
+                    <h3 class="text-xl font-bold text-emerald-400 mb-4 font-geometric" data-i18n="contact_info_title">Dane kontaktowe</h3>
                     
                     <div class="flex items-center gap-4">
                         <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">📞</div>
                         <div>
-                            <span class="text-xs text-stone-400 block uppercase font-bold">Telefon</span>
+                            <span class="text-xs text-stone-400 block uppercase font-bold" data-i18n="contact_phone_label">Telefon</span>
                             <a href="tel:609779360" class="text-xl font-extrabold text-white hover:text-emerald-400 transition">609 779 360</a>
                         </div>
                     </div>
@@ -482,7 +520,7 @@
                     <div class="flex items-center gap-4 border-t border-stone-700/60 pt-6">
                         <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">✉️</div>
                         <div>
-                            <span class="text-xs text-stone-400 block uppercase font-bold">E-mail</span>
+                            <span class="text-xs text-stone-400 block uppercase font-bold" data-i18n="contact_email_label">E-mail</span>
                             <a href="mailto:biperson@gmail.com" class="text-xl font-extrabold text-white hover:text-emerald-400 transition">biperson@gmail.com</a>
                         </div>
                     </div>
@@ -490,7 +528,7 @@
                     <div class="flex items-center gap-4 border-t border-stone-700/60 pt-6">
                         <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">📍</div>
                         <div>
-                            <span class="text-xs text-stone-400 block uppercase font-bold">Adres</span>
+                            <span class="text-xs text-stone-400 block uppercase font-bold" data-i18n="contact_address_label">Adres</span>
                             <span class="text-base font-semibold text-stone-200">Brużyczka Mała 2J, 95-070 Aleksandrów Łódzki</span>
                         </div>
                     </div>
@@ -498,7 +536,7 @@
 
                 <!-- Formularz kontaktowy (Web3Forms -> e-mail) -->
                 <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-4">
-                    <h3 class="text-xl font-bold text-emerald-400 mb-2 font-geometric">Wyślij szybką wiadomość</h3>
+                    <h3 class="text-xl font-bold text-emerald-400 mb-2 font-geometric" data-i18n="form_title">Wyślij szybką wiadomość</h3>
 
                     <!-- Ustawienia Web3Forms -->
                     <input type="hidden" name="access_key" value="7a82a90c-d0e3-43d6-9059-3cfcf5a3fa6d">
@@ -508,27 +546,27 @@
                     <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
 
                     <div>
-                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Imię i Nazwisko</label>
-                        <input type="text" name="name" required placeholder="np. Jan Kowalski" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1" data-i18n="form_name_label">Imię i Nazwisko</label>
+                        <input type="text" name="name" required placeholder="np. Jan Kowalski" data-i18n-placeholder="form_name_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">E-mail</label>
-                        <input type="email" name="email" required placeholder="Twój adres e-mail" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1" data-i18n="form_email_label">E-mail</label>
+                        <input type="email" name="email" required placeholder="Twój adres e-mail" data-i18n-placeholder="form_email_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Numer telefonu (opcjonalnie)</label>
-                        <input type="tel" name="phone" placeholder="np. 600 000 000" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1" data-i18n="form_phone_label">Numer telefonu (opcjonalnie)</label>
+                        <input type="tel" name="phone" placeholder="np. 600 000 000" data-i18n-placeholder="form_phone_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1">Wiadomość / Zapytanie o termin</label>
-                        <textarea name="message" rows="4" required placeholder="Dzień dobry, chciałbym zapytać o rezerwację miejsca..." class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium"></textarea>
+                        <label class="block text-xs uppercase font-bold text-stone-400 mb-1" data-i18n="form_msg_label">Wiadomość / Zapytanie o termin</label>
+                        <textarea name="message" rows="4" required placeholder="Dzień dobry, chciałbym zapytać o rezerwację miejsca..." data-i18n-placeholder="form_msg_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium"></textarea>
                     </div>
 
                     <button id="contact-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
-                        <span>✉️</span> <span id="contact-submit-text">Wyślij wiadomość mailową</span>
+                        <span>✉️</span> <span id="contact-submit-text" data-i18n="form_submit">Wyślij wiadomość mailową</span>
                     </button>
 
                     <!-- Komunikat o wyniku wysyłki -->
@@ -541,8 +579,725 @@
 
     <!-- STOPKA -->
     <footer class="bg-stone-950 text-stone-500 py-8 text-center text-sm border-t border-stone-800 font-semibold">
-        <p>&copy; 2026 Camp Biper. Wszelkie prawa zastrzeżone.</p>
+        <p data-i18n="footer_rights">&copy; 2026 Camp Biper. Wszelkie prawa zastrzeżone.</p>
     </footer>
+
+    <!-- SKRYPT TŁUMACZEŃ (PL, EN, CS, DE, SK, NL, IT) -->
+    <script>
+        const LANG_META = {
+            pl: { code: 'PL' },
+            en: { code: 'EN' },
+            cs: { code: 'CS' },
+            de: { code: 'DE' },
+            sk: { code: 'SK' },
+            nl: { code: 'NL' },
+            it: { code: 'IT' }
+        };
+
+        const TRANSLATIONS = {
+            pl: {
+                nav_about: "O nas",
+                nav_pricing: "Cennik",
+                nav_gallery: "Galeria",
+                nav_book: "Rezerwuj",
+                hero_title: "Wypoczynek w sercu natury",
+                hero_subtitle: "3 hektary prywatnego terenu, stawy, lasy i cisza. Idealne miejsce na kamper, przyczepę lub namiot.",
+                hero_cta_book: "Zarezerwuj miejsce",
+                hero_cta_gallery: "Zobacz galerię",
+                about_eyebrow: "Odkryj Camp Biper",
+                about_title: "Twoja oaza spokoju na 3 hektarach prywatnej natury",
+                about_p1: "Cześć! Mam na imię Piotr, mam 42 lata, jestem ojcem dwójki dzieci i właścicielem Camp Biper. Mieszkam tutaj, na terenie posesji, więc zawsze jestem w pobliżu i chętnie pomogę, jeśli podczas pobytu będziecie czegoś potrzebować. Stworzyłem to miejsce, ponieważ chciałem podzielić się kawałkiem natury, który sam bardzo lubię – spokojną, otwartą przestrzenią, w której można zwolnić, oderwać się od codziennego pośpiechu i po prostu spędzić czas na świeżym powietrzu.",
+                about_p2: "Zawodowo zajmuję się projektowaniem i modelowaniem 3D. Lubię tworzyć, pracować z technologią, a jednocześnie spędzać czas na zewnątrz i dbać o teren wokół mojego domu.",
+                about_p3: "Nie prowadzę tradycyjnego kempingu. Zależy mi na tym, aby Camp Biper pozostał spokojnym i naturalnym miejscem, w którym goście mają dużo swobody i prywatności. Niezależnie od tego, czy przyjeżdżacie na krótki postój kamperem, na weekend z namiotem, czy po prostu chcecie spędzić trochę czasu blisko natury – jesteście tutaj mile widziani i możecie czuć się jak u siebie.",
+                about_p4: "Ponieważ mieszkam na miejscu, zawsze chętnie podpowiem, co warto zobaczyć w okolicy, pomogę odnaleźć się w terenie albo po prostu porozmawiam, jeśli będziecie mieli na to ochotę.",
+                about_p5: "Do zobaczenia w Camp Biper!",
+                stat_area: "Prywatnego terenu",
+                stat_nature: "Bliskości z naturą",
+                map_btn: "📍 Otwórz w Google Maps 3D",
+                pricing_title: "Cennik i wyposażenie",
+                pricing_subtitle: "Przejrzyste zasady i komfortowe warunki pobytu.",
+                pricing_per_night: "Cena za dobę:",
+                price_car: "Samochód",
+                price_camper: "Kamper",
+                price_trailer: "Przyczepa",
+                price_tent: "Namiot",
+                price_person: "Osoba dorosła lub dziecko > 3 lat",
+                price_pet: "Zwierzę",
+                amenities_title: "Dostępne udogodnienia",
+                amenity_cancel: "Bezpłatne anulowanie rezerwacji",
+                amenity_power: "Dostęp do prądu – 10 zł",
+                amenity_water: "Napełnienie wody – 5 zł",
+                amenity_bins: "Śmietniki na terenie posesji",
+                rules_title: "Dojazd i zasady",
+                rule_checkin: "• Godziny zameldowania: od 12:00 do 21:00",
+                rule_checkout: "• Godziny wymeldowania: do 12:00",
+                rule_quiet: "• Cisza nocna i poszanowanie natury obowiązują cały czas.",
+                gallery_title: "Galeria Camp Biper",
+                gallery_subtitle: "Odkryj 3 hektary prywatnej natury – lasy, stawy, urokliwe ścieżki i przestronne polany postojowe.",
+                gal_1: "Widok z lotu ptaka na Camp Biper",
+                gal_2: "Droga wjazdowa od strony kempingu",
+                gal_3: "Słoneczny horyzont Camp Biper",
+                gal_4: "Oczko wodne z rzęsą wodną",
+                gal_5: "Zadbane parcelowane łąki",
+                gal_6: "Spokojna droga dojazdowa",
+                gal_7: "Spokojny zakątek wypoczynkowy",
+                gal_8: "Zielona polana ze starodrzewem",
+                gal_9: "Duże parcele dla kamperów",
+                gal_10: "Malownicze oczko wodne",
+                gal_11: "Zadbana infrastruktura posesji",
+                gal_12: "Cicha polana na uboczu",
+                gal_13: "Słoneczna polana dla kamperów",
+                gal_14: "Bujna przyroda wokół stawu",
+                gal_15: "Strefa relaksu pod dębami",
+                gal_16: "Prywatne ścieżki leśne",
+                gal_17: "Przestronne zielone pola",
+                gal_18: "Urokliwy wjazd do Camp Biper",
+                gal_19: "Przestronna polana postojowa",
+                gal_20: "Wykoszone ścieżki pośród natury",
+                gal_21: "Oczko wodne i dzika przyroda",
+                gal_22: "Mieszkańcy naszego stawu",
+                gal_23: "Swojski krajobraz łąkowy",
+                gal_24: "Zadbane, zacienione parcele",
+                gal_25: "Klimatyczna przestrzeń do odpoczynku",
+                gal_26: "Główna polana kempingowa",
+                gal_27: "Malownicza droga dojazdowa",
+                gal_28: "Otwarta przestrzeń pod lasem",
+                contact_title: "Skontaktuj się z nami",
+                contact_subtitle: "Masz pytania lub chcesz zarezerwować miejsce? Wyślij wiadomość lub zadzwoń!",
+                contact_info_title: "Dane kontaktowe",
+                contact_phone_label: "Telefon",
+                contact_email_label: "E-mail",
+                contact_address_label: "Adres",
+                form_title: "Wyślij szybką wiadomość",
+                form_name_label: "Imię i Nazwisko",
+                form_name_ph: "np. Jan Kowalski",
+                form_email_label: "E-mail",
+                form_email_ph: "Twój adres e-mail",
+                form_phone_label: "Numer telefonu (opcjonalnie)",
+                form_phone_ph: "np. 600 000 000",
+                form_msg_label: "Wiadomość / Zapytanie o termin",
+                form_msg_ph: "Dzień dobry, chciałbym zapytać o rezerwację miejsca...",
+                form_submit: "Wyślij wiadomość mailową",
+                form_sending: "Wysyłanie...",
+                form_success: "Dziękujemy! Wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe.",
+                form_error: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 609 779 360.",
+                form_conn_error: "Błąd połączenia. Spróbuj ponownie lub zadzwoń: 609 779 360.",
+                footer_rights: "© 2026 Camp Biper. Wszelkie prawa zastrzeżone."
+            },
+            en: {
+                nav_about: "About",
+                nav_pricing: "Pricing",
+                nav_gallery: "Gallery",
+                nav_book: "Book now",
+                hero_title: "Relax in the heart of nature",
+                hero_subtitle: "3 hectares of private land, ponds, forests and peace. An ideal spot for a campervan, caravan or tent.",
+                hero_cta_book: "Book a spot",
+                hero_cta_gallery: "View gallery",
+                about_eyebrow: "Discover Camp Biper",
+                about_title: "Your oasis of peace on 3 hectares of private nature",
+                about_p1: "Hi! My name is Piotr, I am 42 years old, a father of two and the owner of Camp Biper. I live right here on the property, so I am always nearby and happy to help if you need anything during your stay. I created this place because I wanted to share a piece of nature that I really love – a calm, open space where you can slow down, escape the daily rush and simply spend time outdoors.",
+                about_p2: "Professionally, I work in 3D design and modeling. I enjoy creating and working with technology, while also spending time outdoors and taking care of the land around my home.",
+                about_p3: "I don't run a traditional campsite. It's important to me that Camp Biper remains a quiet and natural place where guests have plenty of freedom and privacy. Whether you're stopping by briefly in a campervan, coming for a weekend with a tent, or simply want to spend some time close to nature – you are welcome here and can feel at home.",
+                about_p4: "Since I live on site, I am always happy to suggest what's worth seeing in the area, help you find your way around, or just have a chat if you feel like it.",
+                about_p5: "See you at Camp Biper!",
+                stat_area: "Private land",
+                stat_nature: "Close to nature",
+                map_btn: "📍 Open in Google Maps 3D",
+                pricing_title: "Pricing & amenities",
+                pricing_subtitle: "Transparent rules and comfortable conditions for your stay.",
+                pricing_per_night: "Price per night:",
+                price_car: "Car",
+                price_camper: "Campervan",
+                price_trailer: "Caravan",
+                price_tent: "Tent",
+                price_person: "Adult or child > 3 years",
+                price_pet: "Pet",
+                amenities_title: "Available amenities",
+                amenity_cancel: "Free cancellation",
+                amenity_power: "Electricity access – 10 PLN",
+                amenity_water: "Water refill – 5 PLN",
+                amenity_bins: "Waste bins on the property",
+                rules_title: "Arrival & rules",
+                rule_checkin: "• Check-in: 12:00 to 21:00",
+                rule_checkout: "• Check-out: until 12:00",
+                rule_quiet: "• Quiet hours and respect for nature apply at all times.",
+                gallery_title: "Camp Biper Gallery",
+                gallery_subtitle: "Discover 3 hectares of private nature – forests, ponds, charming paths and spacious parking meadows.",
+                gal_1: "Bird's-eye view of Camp Biper",
+                gal_2: "Entrance road from the campsite",
+                gal_3: "Sunny horizon of Camp Biper",
+                gal_4: "Pond with duckweed",
+                gal_5: "Well-kept meadow pitches",
+                gal_6: "Quiet access road",
+                gal_7: "Peaceful relaxation corner",
+                gal_8: "Green meadow with old trees",
+                gal_9: "Large pitches for campervans",
+                gal_10: "Picturesque pond",
+                gal_11: "Well-maintained property infrastructure",
+                gal_12: "Quiet secluded clearing",
+                gal_13: "Sunny meadow for campervans",
+                gal_14: "Lush nature around the pond",
+                gal_15: "Relaxation area under the oaks",
+                gal_16: "Private forest paths",
+                gal_17: "Spacious green fields",
+                gal_18: "Charming entrance to Camp Biper",
+                gal_19: "Spacious parking clearing",
+                gal_20: "Mowed paths amidst nature",
+                gal_21: "Pond and wildlife",
+                gal_22: "Inhabitants of our pond",
+                gal_23: "Idyllic meadow landscape",
+                gal_24: "Well-kept, shaded pitches",
+                gal_25: "Atmospheric space to unwind",
+                gal_26: "Main camping meadow",
+                gal_27: "Scenic access road",
+                gal_28: "Open space by the forest",
+                contact_title: "Contact us",
+                contact_subtitle: "Have questions or want to book a spot? Send us a message or give us a call!",
+                contact_info_title: "Contact details",
+                contact_phone_label: "Phone",
+                contact_email_label: "E-mail",
+                contact_address_label: "Address",
+                form_title: "Send a quick message",
+                form_name_label: "Full Name",
+                form_name_ph: "e.g. John Smith",
+                form_email_label: "E-mail",
+                form_email_ph: "Your e-mail address",
+                form_phone_label: "Phone number (optional)",
+                form_phone_ph: "e.g. +48 600 000 000",
+                form_msg_label: "Message / Date inquiry",
+                form_msg_ph: "Hello, I would like to ask about booking a spot...",
+                form_submit: "Send email message",
+                form_sending: "Sending...",
+                form_success: "Thank you! Your message has been sent. We will reply as soon as possible.",
+                form_error: "Failed to send message. Please try again or call: 609 779 360.",
+                form_conn_error: "Connection error. Please try again or call: 609 779 360.",
+                footer_rights: "© 2026 Camp Biper. All rights reserved."
+            },
+            cs: {
+                nav_about: "O nás",
+                nav_pricing: "Ceník",
+                nav_gallery: "Galerie",
+                nav_book: "Rezervovat",
+                hero_title: "Odpočinek v srdci přírody",
+                hero_subtitle: "3 hektary soukromého pozemku, rybníky, lesy a klid. Ideální místo pro obytný vůz, karavan nebo stan.",
+                hero_cta_book: "Rezervovat místo",
+                hero_cta_gallery: "Zobrazit galerii",
+                about_eyebrow: "Objevte Camp Biper",
+                about_title: "Vaše oáza klidu na 3 hektarech soukromé přírody",
+                about_p1: "Ahoj! Jmenuji se Piotr, je mi 42 let, jsem otec dvou dětí a majitel Camp Biper. Bydlím přímo tady na pozemku, takže jsem vždy nablízku a rád pomůžu, pokud budete během pobytu cokoli potřebovat. Toto místo jsem vytvořil proto, že jsem se chtěl podělit o kousek přírody, který mám sám moc rád – klidný, otevřený prostor, kde můžete zpomalit, odpojit se od každodenního shonu a prostě trávit čas na čerstvém vzduchu.",
+                about_p2: "Profesně se věnuji 3D designu a modelování. Rád tvořím, pracuji s technologiemi a zároveň trávím čas venku a starám se o pozemek kolem svého domu.",
+                about_p3: "Neprovozuji tradiční kemp. Záleží mi na tom, aby Camp Biper zůstal klidným a přirozeným místem, kde mají hosté spoustu svobody a soukromí. Ať už přijíždíte na krátkou zastávku obytným vozem, na víkend se stanem nebo jen chcete strávit nějaký čas v blízkosti přírody – jste zde vítáni a můžete se cítit jako doma.",
+                about_p4: "Protože bydlím na místě, vždy rád poradím, co stojí za to vidět v okolí, pomohu se zorientovat v terénu nebo si prostě jen popovídám, pokud budete mít chuť.",
+                about_p5: "Na viděnou v Camp Biper!",
+                stat_area: "Soukromého pozemku",
+                stat_nature: "Blízkosti přírodě",
+                map_btn: "📍 Otevřít v Google Maps 3D",
+                pricing_title: "Ceník a vybavení",
+                pricing_subtitle: "Přehledná pravidla a pohodlné podmínky pro váš pobyt.",
+                pricing_per_night: "Cena za noc:",
+                price_car: "Auto",
+                price_camper: "Obytný vůz",
+                price_trailer: "Karavan",
+                price_tent: "Stan",
+                price_person: "Dospělý nebo dítě > 3 roky",
+                price_pet: "Zvíře",
+                amenities_title: "Dostupné vybavení",
+                amenity_cancel: "Bezplatné zrušení rezervace",
+                amenity_power: "Přístup k elektřině – 10 PLN",
+                amenity_water: "Doplnění vody – 5 PLN",
+                amenity_bins: "Odpadkové koše na pozemku",
+                rules_title: "Příjezd a pravidla",
+                rule_checkin: "• Příjezd (check-in): od 12:00 do 21:00",
+                rule_checkout: "• Odjezd (check-out): do 12:00",
+                rule_quiet: "• Noční klid a respekt k přírodě platí po celou dobu.",
+                gallery_title: "Galerie Camp Biper",
+                gallery_subtitle: "Objevte 3 hektary soukromé přírody – lesy, rybníky, malebné stezky a prostorné parkovací louky.",
+                gal_1: "Letecký pohled na Camp Biper",
+                gal_2: "Příjezdová cesta ze strany kempu",
+                gal_3: "Slunečný horizont Camp Biper",
+                gal_4: "Jezírko s okřehkem",
+                gal_5: "Udržované rozparcelované louky",
+                gal_6: "Klidná příjezdová cesta",
+                gal_7: "Klidné zákoutí k odpočinku",
+                gal_8: "Zelená louka se starými stromy",
+                gal_9: "Velké parcely pro obytné vozy",
+                gal_10: "Malebné jezírko",
+                gal_11: "Udržovaná infrastruktura pozemku",
+                gal_12: "Tichá louka v ústraní",
+                gal_13: "Slunečná louka pro obytné vozy",
+                gal_14: "Bujná příroda kolem rybníka",
+                gal_15: "Relaxační zóna pod duby",
+                gal_16: "Soukromé lesní stezky",
+                gal_17: "Prostorná zelená pole",
+                gal_18: "Malebný vjezd do Camp Biper",
+                gal_19: "Prostorná parkovací louka",
+                gal_20: "Posekané stezky uprostřed přírody",
+                gal_21: "Jezírko a divoká příroda",
+                gal_22: "Obyvatelé našeho rybníka",
+                gal_23: "Domácká luční krajina",
+                gal_24: "Udržované, stinné parcely",
+                gal_25: "Atmosférický prostor pro odpočinek",
+                gal_26: "Hlavní kempová louka",
+                gal_27: "Malebná příjezdová cesta",
+                gal_28: "Otevřený prostor pod lesem",
+                contact_title: "Kontaktujte nás",
+                contact_subtitle: "Máte dotazy nebo si chcete rezervovat místo? Pošlete zprávu nebo zavolejte!",
+                contact_info_title: "Kontaktní údaje",
+                contact_phone_label: "Telefon",
+                contact_email_label: "E-mail",
+                contact_address_label: "Adresa",
+                form_title: "Poslat rychlou zprávu",
+                form_name_label: "Jméno a příjmení",
+                form_name_ph: "např. Jan Novák",
+                form_email_label: "E-mail",
+                form_email_ph: "Vaše e-mailová adresa",
+                form_phone_label: "Telefonní číslo (volitelné)",
+                form_phone_ph: "např. +420 600 000 000",
+                form_msg_label: "Zpráva / Dotaz na termín",
+                form_msg_ph: "Dobrý den, rád bych se zeptal na rezervaci místa...",
+                form_submit: "Odeslat e-mailovou zprávu",
+                form_sending: "Odesílání...",
+                form_success: "Děkujeme! Zpráva byla odeslána. Odpovíme co nejdříve.",
+                form_error: "Zprávu se nepodařilo odeslat. Zkuste to znovu nebo zavolejte: 609 779 360.",
+                form_conn_error: "Chyba připojení. Zkuste to znovu nebo zavolejte: 609 779 360.",
+                footer_rights: "© 2026 Camp Biper. Všechna práva vyhrazena."
+            },
+            de: {
+                nav_about: "Über uns",
+                nav_pricing: "Preise",
+                nav_gallery: "Galerie",
+                nav_book: "Buchen",
+                hero_title: "Erholung im Herzen der Natur",
+                hero_subtitle: "3 Hektar Privatgrundstück, Teiche, Wälder und Ruhe. Der ideale Platz für Wohnmobil, Wohnwagen oder Zelt.",
+                hero_cta_book: "Platz reservieren",
+                hero_cta_gallery: "Galerie ansehen",
+                about_eyebrow: "Entdecke Camp Biper",
+                about_title: "Deine Oase der Ruhe auf 3 Hektar privater Natur",
+                about_p1: "Hallo! Ich heiße Piotr, bin 42 Jahre alt, Vater von zwei Kindern und Besitzer von Camp Biper. Ich wohne direkt hier auf dem Grundstück, bin also immer in der Nähe und helfe gerne, wenn ihr während eures Aufenthalts etwas braucht. Ich habe diesen Ort geschaffen, weil ich ein Stück Natur teilen wollte, das ich selbst sehr mag – einen ruhigen, offenen Raum, in dem man entschleunigen, dem Alltagsstress entfliehen und einfach Zeit an der frischen Luft verbringen kann.",
+                about_p2: "Beruflich beschäftige ich mich mit 3D-Design und -Modellierung. Ich liebe es zu gestalten und mit Technik zu arbeiten, gleichzeitig aber auch draußen zu sein und das Gelände rund um mein Haus zu pflegen.",
+                about_p3: "Ich betreibe keinen klassischen Campingplatz. Mir ist wichtig, dass Camp Biper ein ruhiger und natürlicher Ort bleibt, an dem die Gäste viel Freiheit und Privatsphäre haben. Egal, ob ihr für einen kurzen Stopp mit dem Wohnmobil, für ein Wochenende mit dem Zelt oder einfach für eine Auszeit in der Natur kommt – ihr seid hier herzlich willkommen und sollt euch wie zu Hause fühlen.",
+                about_p4: "Da ich vor Ort wohne, gebe ich gerne Tipps, was es in der Umgebung zu sehen gibt, helfe euch bei der Orientierung oder unterhalte mich einfach gerne mit euch, wenn ihr Lust darauf habt.",
+                about_p5: "Bis bald im Camp Biper!",
+                stat_area: "Privatgrundstück",
+                stat_nature: "Nähe zur Natur",
+                map_btn: "📍 In Google Maps 3D öffnen",
+                pricing_title: "Preise und Ausstattung",
+                pricing_subtitle: "Transparente Regeln und komfortable Bedingungen für deinen Aufenthalt.",
+                pricing_per_night: "Preis pro Nacht:",
+                price_car: "Auto",
+                price_camper: "Wohnmobil",
+                price_trailer: "Wohnwagen",
+                price_tent: "Zelt",
+                price_person: "Erwachsener oder Kind > 3 Jahre",
+                price_pet: "Haustier",
+                amenities_title: "Verfügbare Ausstattung",
+                amenity_cancel: "Kostenlose Stornierung",
+                amenity_power: "Stromanschluss – 10 PLN",
+                amenity_water: "Wasser auffüllen – 5 PLN",
+                amenity_bins: "Mülleimer auf dem Grundstück",
+                rules_title: "Anreise und Regeln",
+                rule_checkin: "• Check-in: von 12:00 bis 21:00 Uhr",
+                rule_checkout: "• Check-out: bis 12:00 Uhr",
+                rule_quiet: "• Nachtruhe und Respekt vor der Natur gelten jederzeit.",
+                gallery_title: "Galerie Camp Biper",
+                gallery_subtitle: "Entdecke 3 Hektar private Natur – Wälder, Teiche, idyllische Wege und großzügige Stellplatzwiesen.",
+                gal_1: "Vogelperspektive auf Camp Biper",
+                gal_2: "Zufahrtsstraße vom Campingplatz aus",
+                gal_3: "Sonniger Horizont von Camp Biper",
+                gal_4: "Teich mit Wasserlinsen",
+                gal_5: "Gepflegte, parzellierte Wiesen",
+                gal_6: "Ruhige Zufahrtsstraße",
+                gal_7: "Ruhige Erholungsecke",
+                gal_8: "Grüne Wiese mit altem Baumbestand",
+                gal_9: "Große Stellplätze für Wohnmobile",
+                gal_10: "Malerischer Teich",
+                gal_11: "Gepflegte Infrastruktur des Grundstücks",
+                gal_12: "Stille Wiese abseits",
+                gal_13: "Sonnige Wiese für Wohnmobile",
+                gal_14: "Üppige Natur rund um den Teich",
+                gal_15: "Ruhezone unter Eichen",
+                gal_16: "Private Waldwege",
+                gal_17: "Weitläufige grüne Felder",
+                gal_18: "Charmante Einfahrt zu Camp Biper",
+                gal_19: "Großzügige Stellplatzwiese",
+                gal_20: "Gemähte Wege inmitten der Natur",
+                gal_21: "Teich und wilde Natur",
+                gal_22: "Bewohner unseres Teiches",
+                gal_23: "Idyllische Wiesenlandschaft",
+                gal_24: "Gepflegte, schattige Stellplätze",
+                gal_25: "Atmosphärischer Raum zum Entspannen",
+                gal_26: "Hauptcampingwiese",
+                gal_27: "Malerische Zufahrtsstraße",
+                gal_28: "Offener Raum am Waldrand",
+                contact_title: "Kontaktiere uns",
+                contact_subtitle: "Hast du Fragen oder möchtest du einen Platz reservieren? Schreib uns eine Nachricht oder ruf an!",
+                contact_info_title: "Kontaktdaten",
+                contact_phone_label: "Telefon",
+                contact_email_label: "E-Mail",
+                contact_address_label: "Adresse",
+                form_title: "Schnelle Nachricht senden",
+                form_name_label: "Vor- und Nachname",
+                form_name_ph: "z. B. Max Mustermann",
+                form_email_label: "E-Mail",
+                form_email_ph: "Deine E-Mail-Adresse",
+                form_phone_label: "Telefonnummer (optional)",
+                form_phone_ph: "z. B. +49 170 0000000",
+                form_msg_label: "Nachricht / Terminanfrage",
+                form_msg_ph: "Guten Tag, ich möchte mich nach einem freien Platz erkundigen...",
+                form_submit: "E-Mail-Nachricht senden",
+                form_sending: "Wird gesendet...",
+                form_success: "Vielen Dank! Die Nachricht wurde gesendet. Wir antworten so schnell wie möglich.",
+                form_error: "Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder ruf an: 609 779 360.",
+                form_conn_error: "Verbindungsfehler. Bitte versuche es erneut oder ruf an: 609 779 360.",
+                footer_rights: "© 2026 Camp Biper. Alle Rechte vorbehalten."
+            },
+            sk: {
+                nav_about: "O nás",
+                nav_pricing: "Cenník",
+                nav_gallery: "Galéria",
+                nav_book: "Rezervovať",
+                hero_title: "Oddych v srdci prírody",
+                hero_subtitle: "3 hektáre súkromného pozemku, rybníky, lesy a ticho. Ideálne miesto pre karavan, príves alebo stan.",
+                hero_cta_book: "Rezervovať miesto",
+                hero_cta_gallery: "Pozrieť galériu",
+                about_eyebrow: "Objavte Camp Biper",
+                about_title: "Vaša oáza pokoja na 3 hektároch súkromnej prírody",
+                about_p1: "Ahoj! Volám sa Piotr, mám 42 rokov, som otec dvoch detí a majiteľ Camp Biper. Bývam priamo tu na pozemku, takže som vždy nablízku a rád pomôžem, ak budete počas pobytu čokoľvek potrebovať. Toto miesto som vytvoril preto, že som sa chcel podeliť o kúsok prírody, ktorý mám sám veľmi rád – pokojný, otvorený priestor, kde môžete spomaliť, odpojiť sa od každodenného zhonu a jednoducho tráviť čas na čerstvom vzduchu.",
+                about_p2: "Profesionálne sa venujem 3D dizajnu a modelovaniu. Rád tvorím, pracujem s technológiami a zároveň trávim čas vonku a starám sa o pozemok okolo môjho domu.",
+                about_p3: "Neprevádzkujem tradičný kemping. Záleží mi na tom, aby Camp Biper zostal pokojným a prirodzeným miestom, kde majú hostia veľa slobody a súkromia. Či už prichádzate na krátku zastávku karavanom, na víkend so stanom alebo len chcete stráviť nejaký čas blízko prírody – ste tu vítaní a môžete sa cítiť ako doma.",
+                about_p4: "Keďže bývam na mieste, vždy rád poradím, čo sa oplatí vidieť v okolí, pomôžem sa zorientovať v teréne alebo sa len tak porozprávam, ak budete mať chuť.",
+                about_p5: "Dovidenia v Camp Biper!",
+                stat_area: "Súkromného pozemku",
+                stat_nature: "Blízkosti prírode",
+                map_btn: "📍 Otvoriť v Google Maps 3D",
+                pricing_title: "Cenník a vybavenie",
+                pricing_subtitle: "Prehľadné pravidlá a pohodlné podmienky pre váš pobyt.",
+                pricing_per_night: "Cena za noc:",
+                price_car: "Auto",
+                price_camper: "Karavan",
+                price_trailer: "Príves",
+                price_tent: "Stan",
+                price_person: "Dospelý alebo dieťa > 3 roky",
+                price_pet: "Zviera",
+                amenities_title: "Dostupné vybavenie",
+                amenity_cancel: "Bezplatné zrušenie rezervácie",
+                amenity_power: "Prístup k elektrine – 10 PLN",
+                amenity_water: "Doplnenie vody – 5 PLN",
+                amenity_bins: "Odpadkové koše na pozemku",
+                rules_title: "Príchod a pravidlá",
+                rule_checkin: "• Príchod (check-in): od 12:00 do 21:00",
+                rule_checkout: "• Odchod (check-out): do 12:00",
+                rule_quiet: "• Nočný pokoj a rešpekt k prírode platia po celý čas.",
+                gallery_title: "Galéria Camp Biper",
+                gallery_subtitle: "Objavte 3 hektáre súkromnej prírody – lesy, rybníky, malebné chodníky a priestranné parkovacie lúky.",
+                gal_1: "Letecký pohľad na Camp Biper",
+                gal_2: "Príjazdová cesta zo strany kempingu",
+                gal_3: "Slnečný horizont Camp Biper",
+                gal_4: "Jazierko so žaburinkou",
+                gal_5: "Udržiavané rozparcelované lúky",
+                gal_6: "Pokojná príjazdová cesta",
+                gal_7: "Pokojný kútik na oddych",
+                gal_8: "Zelená lúka so starými stromami",
+                gal_9: "Veľké parcely pre karavany",
+                gal_10: "Malebné jazierko",
+                gal_11: "Udržiavaná infraštruktúra pozemku",
+                gal_12: "Tichá lúka v ústraní",
+                gal_13: "Slnečná lúka pre karavany",
+                gal_14: "Bujná príroda okolo rybníka",
+                gal_15: "Relaxačná zóna pod dubmi",
+                gal_16: "Súkromné lesné chodníky",
+                gal_17: "Priestranné zelené polia",
+                gal_18: "Malebný vjazd do Camp Biper",
+                gal_19: "Priestranná parkovacia lúka",
+                gal_20: "Pokosené chodníky uprostred prírody",
+                gal_21: "Jazierko a divoká príroda",
+                gal_22: "Obyvatelia nášho rybníka",
+                gal_23: "Domácka lúčna krajina",
+                gal_24: "Udržiavané, tienisté parcely",
+                gal_25: "Atmosférický priestor na oddych",
+                gal_26: "Hlavná kempingová lúka",
+                gal_27: "Malebná príjazdová cesta",
+                gal_28: "Otvorený priestor pod lesom",
+                contact_title: "Kontaktujte nás",
+                contact_subtitle: "Máte otázky alebo si chcete rezervovať miesto? Pošlite správu alebo zavolajte!",
+                contact_info_title: "Kontaktné údaje",
+                contact_phone_label: "Telefón",
+                contact_email_label: "E-mail",
+                contact_address_label: "Adresa",
+                form_title: "Poslať rýchlu správu",
+                form_name_label: "Meno a priezvisko",
+                form_name_ph: "napr. Ján Kováč",
+                form_email_label: "E-mail",
+                form_email_ph: "Vaša e-mailová adresa",
+                form_phone_label: "Telefónne číslo (voliteľné)",
+                form_phone_ph: "napr. +421 900 000 000",
+                form_msg_label: "Správa / Otázka na termín",
+                form_msg_ph: "Dobrý deň, chcel by som sa opýtať na rezerváciu miesta...",
+                form_submit: "Odoslať e-mailovú správu",
+                form_sending: "Odosiela sa...",
+                form_success: "Ďakujeme! Správa bola odoslaná. Odpovieme čo najskôr.",
+                form_error: "Správu sa nepodarilo odoslať. Skúste to znova alebo zavolajte: 609 779 360.",
+                form_conn_error: "Chyba pripojenia. Skúste to znova alebo zavolajte: 609 779 360.",
+                footer_rights: "© 2026 Camp Biper. Všetky práva vyhradené."
+            },
+            nl: {
+                nav_about: "Over ons",
+                nav_pricing: "Tarieven",
+                nav_gallery: "Galerij",
+                nav_book: "Reserveren",
+                hero_title: "Ontspannen in het hart van de natuur",
+                hero_subtitle: "3 hectare privéterrein, vijvers, bossen en rust. Een ideale plek voor een camper, caravan of tent.",
+                hero_cta_book: "Reserveer een plek",
+                hero_cta_gallery: "Bekijk galerij",
+                about_eyebrow: "Ontdek Camp Biper",
+                about_title: "Jouw oase van rust op 3 hectare privé-natuur",
+                about_p1: "Hoi! Mijn naam is Piotr, ik ben 42 jaar oud, vader van twee kinderen en eigenaar van Camp Biper. Ik woon hier op het terrein, dus ik ben altijd in de buurt en help je graag als je tijdens je verblijf iets nodig hebt. Ik heb deze plek gecreëerd omdat ik een stukje natuur wilde delen waar ik zelf erg van houd – een rustige, open ruimte waar je kunt vertragen, even weg kunt zijn van de dagelijkse drukte en gewoon buiten kunt genieten.",
+                about_p2: "Professioneel houd ik me bezig met 3D-ontwerp en -modellering. Ik vind het leuk om te creëren en met technologie te werken, maar ook om buiten te zijn en het terrein rondom mijn huis te verzorgen.",
+                about_p3: "Ik run geen traditionele camping. Ik vind het belangrijk dat Camp Biper een rustige en natuurlijke plek blijft waar gasten veel vrijheid en privacy hebben. Of je nu even stopt met de camper, een weekend met de tent komt of gewoon tijd dicht bij de natuur wilt doorbrengen – je bent hier van harte welkom en mag je helemaal thuis voelen.",
+                about_p4: "Omdat ik op het terrein woon, geef ik graag tips over wat er in de omgeving te zien is, help ik je de weg te vinden of maak ik gewoon even een praatje als je daar zin in hebt.",
+                about_p5: "Tot ziens bij Camp Biper!",
+                stat_area: "Privéterrein",
+                stat_nature: "Dicht bij de natuur",
+                map_btn: "📍 Open in Google Maps 3D",
+                pricing_title: "Tarieven en voorzieningen",
+                pricing_subtitle: "Duidelijke regels en comfortabele omstandigheden voor jouw verblijf.",
+                pricing_per_night: "Prijs per nacht:",
+                price_car: "Auto",
+                price_camper: "Camper",
+                price_trailer: "Caravan",
+                price_tent: "Tent",
+                price_person: "Volwassene of kind > 3 jaar",
+                price_pet: "Huisdier",
+                amenities_title: "Beschikbare voorzieningen",
+                amenity_cancel: "Gratis annuleren",
+                amenity_power: "Stroomaansluiting – 10 PLN",
+                amenity_water: "Water bijvullen – 5 PLN",
+                amenity_bins: "Afvalbakken op het terrein",
+                rules_title: "Aankomst en regels",
+                rule_checkin: "• Inchecken: van 12:00 tot 21:00 uur",
+                rule_checkout: "• Uitchecken: tot 12:00 uur",
+                rule_quiet: "• Nachtrust en respect voor de natuur gelden altijd.",
+                gallery_title: "Galerij Camp Biper",
+                gallery_subtitle: "Ontdek 3 hectare privé-natuur – bossen, vijvers, sfeervolle paden en ruime kampeerweides.",
+                gal_1: "Luchtfoto van Camp Biper",
+                gal_2: "Toegangsweg vanaf de camping",
+                gal_3: "Zonnige horizon van Camp Biper",
+                gal_4: "Vijver met eendenkroos",
+                gal_5: "Verzorgde weideplaatsen",
+                gal_6: "Rustige toegangsweg",
+                gal_7: "Rustig hoekje om te ontspannen",
+                gal_8: "Groene weide met oude bomen",
+                gal_9: "Ruime plaatsen voor campers",
+                gal_10: "Schilderachtige vijver",
+                gal_11: "Goed onderhouden infrastructuur",
+                gal_12: "Stille weide buitenaf",
+                gal_13: "Zonnige weide voor campers",
+                gal_14: "Weelderige natuur rond de vijver",
+                gal_15: "Ontspanningszone onder de eiken",
+                gal_16: "Privé bospaden",
+                gal_17: "Ruime groene velden",
+                gal_18: "Charmante ingang van Camp Biper",
+                gal_19: "Ruime kampeerweide",
+                gal_20: "Gemaaide paden midden in de natuur",
+                gal_21: "Vijver en wilde natuur",
+                gal_22: "Bewoners van onze vijver",
+                gal_23: "Idyllisch weidelandschap",
+                gal_24: "Verzorgde, schaduwrijke plaatsen",
+                gal_25: "Sfeervolle plek om tot rust te komen",
+                gal_26: "Hoofdkampeerweide",
+                gal_27: "Schilderachtige toegangsweg",
+                gal_28: "Open ruimte aan de bosrand",
+                contact_title: "Neem contact met ons op",
+                contact_subtitle: "Heb je vragen of wil je een plek reserveren? Stuur een bericht of bel ons!",
+                contact_info_title: "Contactgegevens",
+                contact_phone_label: "Telefoon",
+                contact_email_label: "E-mail",
+                contact_address_label: "Adres",
+                form_title: "Stuur een snel bericht",
+                form_name_label: "Voor- en achternaam",
+                form_name_ph: "bijv. Jan de Vries",
+                form_email_label: "E-mail",
+                form_email_ph: "Jouw e-mailadres",
+                form_phone_label: "Telefoonnummer (optioneel)",
+                form_phone_ph: "bijv. +31 6 00000000",
+                form_msg_label: "Bericht / Vraag over datum",
+                form_msg_ph: "Hallo, ik wil graag informeren naar een plekje...",
+                form_submit: "E-mailbericht verzenden",
+                form_sending: "Verzenden...",
+                form_success: "Bedankt! Je bericht is verzonden. We antwoorden zo snel mogelijk.",
+                form_error: "Het bericht kon niet worden verzonden. Probeer het opnieuw of bel: 609 779 360.",
+                form_conn_error: "Verbindingsfout. Probeer het opnieuw of bel: 609 779 360.",
+                footer_rights: "© 2026 Camp Biper. Alle rechten voorbehouden."
+            },
+            it: {
+                nav_about: "Chi siamo",
+                nav_pricing: "Prezzi",
+                nav_gallery: "Galleria",
+                nav_book: "Prenota",
+                hero_title: "Relax nel cuore della natura",
+                hero_subtitle: "3 ettari di terreno privato, stagni, boschi e silenzio. Il luogo ideale per camper, roulotte o tenda.",
+                hero_cta_book: "Prenota un posto",
+                hero_cta_gallery: "Vedi galleria",
+                about_eyebrow: "Scopri Camp Biper",
+                about_title: "La tua oasi di pace su 3 ettari di natura privata",
+                about_p1: "Ciao! Mi chiamo Piotr, ho 42 anni, sono padre di due figli e proprietario di Camp Biper. Vivo proprio qui nella proprietà, quindi sono sempre nelle vicinanze e felice di aiutarvi se avete bisogno di qualcosa durante il soggiorno. Ho creato questo posto perché volevo condividere un angolo di natura che amo molto: uno spazio calmo e aperto dove rallentare, staccare dalla fretta quotidiana e passare semplicemente del tempo all'aria aperta.",
+                about_p2: "Per lavoro mi occupo di progettazione e modellazione 3D. Mi piace creare e lavorare con la tecnologia, ma allo stesso tempo trascorrere del tempo all'aperto e prendermi cura del terreno intorno a casa mia.",
+                about_p3: "Non gestisco un campeggio tradizionale. Ci tengo che Camp Biper rimanga un luogo tranquillo e naturale, dove gli ospiti hanno molta libertà e privacy. Che veniate per una breve sosta in camper, per un weekend in tenda o semplicemente per passare un po' di tempo vicino alla natura, qui siete i benvenuti e potete sentirvi come a casa.",
+                about_p4: "Vivendo sul posto, sono sempre felice di consigliarvi cosa vale la pena vedere nei dintorni, aiutarvi a orientarvi o semplicemente fare due chiacchiere se ne avete voglia.",
+                about_p5: "A presto al Camp Biper!",
+                stat_area: "Terreno privato",
+                stat_nature: "Vicino alla natura",
+                map_btn: "📍 Apri in Google Maps 3D",
+                pricing_title: "Prezzi e servizi",
+                pricing_subtitle: "Regole chiare e condizioni confortevoli per il tuo soggiorno.",
+                pricing_per_night: "Prezzo per notte:",
+                price_car: "Auto",
+                price_camper: "Camper",
+                price_trailer: "Roulotte",
+                price_tent: "Tenda",
+                price_person: "Adulto o bambino > 3 anni",
+                price_pet: "Animale",
+                amenities_title: "Servizi disponibili",
+                amenity_cancel: "Cancellazione gratuita",
+                amenity_power: "Accesso all'elettricità – 10 PLN",
+                amenity_water: "Rifornimento d'acqua – 5 PLN",
+                amenity_bins: "Cestini per rifiuti nella proprietà",
+                rules_title: "Arrivo e regole",
+                rule_checkin: "• Check-in: dalle 12:00 alle 21:00",
+                rule_checkout: "• Check-out: entro le 12:00",
+                rule_quiet: "• Il silenzio notturno e il rispetto per la natura valgono sempre.",
+                gallery_title: "Galleria Camp Biper",
+                gallery_subtitle: "Scopri 3 ettari di natura privata: boschi, stagni, sentieri suggestivi e ampie radure per la sosta.",
+                gal_1: "Vista aerea di Camp Biper",
+                gal_2: "Strada d'ingresso dal campeggio",
+                gal_3: "Orizzonte soleggiato di Camp Biper",
+                gal_4: "Stagno con lenticchie d'acqua",
+                gal_5: "Prati suddivisi e curati",
+                gal_6: "Strada di accesso tranquilla",
+                gal_7: "Angolo tranquillo per il relax",
+                gal_8: "Radura verde con alberi secolari",
+                gal_9: "Ampie piazzole per camper",
+                gal_10: "Pittoresco laghetto",
+                gal_11: "Infrastruttura curata della proprietà",
+                gal_12: "Radura silenziosa in disparte",
+                gal_13: "Radura soleggiata per camper",
+                gal_14: "Natura rigogliosa intorno allo stagno",
+                gal_15: "Zona relax sotto le querce",
+                gal_16: "Sentieri privati nel bosco",
+                gal_17: "Ampi campi verdi",
+                gal_18: "Incantevole ingresso a Camp Biper",
+                gal_19: "Ampia radura per la sosta",
+                gal_20: "Sentieri falciati in mezzo alla natura",
+                gal_21: "Laghetto e natura selvaggia",
+                gal_22: "Abitanti del nostro stagno",
+                gal_23: "Paesaggio di prati rustico",
+                gal_24: "Piazzole curate e ombreggiate",
+                gal_25: "Spazio suggestivo per riposare",
+                gal_26: "Radura principale del campeggio",
+                gal_27: "Strada di accesso panoramica",
+                gal_28: "Spazio aperto vicino al bosco",
+                contact_title: "Contattaci",
+                contact_subtitle: "Hai domande o vuoi prenotare un posto? Invia un messaggio o chiamaci!",
+                contact_info_title: "Dati di contatto",
+                contact_phone_label: "Telefono",
+                contact_email_label: "E-mail",
+                contact_address_label: "Indirizzo",
+                form_title: "Invia un messaggio rapido",
+                form_name_label: "Nome e Cognome",
+                form_name_ph: "es. Mario Rossi",
+                form_email_label: "E-mail",
+                form_email_ph: "Il tuo indirizzo e-mail",
+                form_phone_label: "Numero di telefono (opzionale)",
+                form_phone_ph: "es. +39 333 0000000",
+                form_msg_label: "Messaggio / Richiesta date",
+                form_msg_ph: "Buongiorno, vorrei chiedere informazioni per prenotare un posto...",
+                form_submit: "Invia messaggio e-mail",
+                form_sending: "Invio in corso...",
+                form_success: "Grazie! Il messaggio è stato inviato. Risponderemo il prima possibile.",
+                form_error: "Impossibile inviare il messaggio. Riprova o chiama: 609 779 360.",
+                form_conn_error: "Errore di connessione. Riprova o chiama: 609 779 360.",
+                footer_rights: "© 2026 Camp Biper. Tutti i diritti riservati."
+            }
+        };
+
+        let currentLang = 'pl';
+
+        function toggleLangMenu(forceClose = false) {
+            const menu = document.getElementById('lang-menu');
+            const btn = document.getElementById('lang-btn');
+            const chevron = document.getElementById('lang-chevron');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (forceClose || !isHidden) {
+                menu.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+                chevron.classList.remove('rotate-180');
+            } else {
+                menu.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+                chevron.classList.add('rotate-180');
+            }
+        }
+
+        function setLanguage(lang) {
+            if (!TRANSLATIONS[lang]) return;
+            currentLang = lang;
+            const dict = TRANSLATIONS[lang];
+
+            document.documentElement.lang = lang;
+
+            // Aktualizacja tekstów
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Aktualizacja placeholderów
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            // Aktualizacja atrybutów alt na zdjęciach
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (dict[key] !== undefined) {
+                    el.setAttribute('alt', dict[key]);
+                }
+            });
+
+            // Aktualizacja przycisku wyboru języka
+            document.getElementById('lang-current-code').textContent = LANG_META[lang].code;
+
+            // Podświetlenie aktywnej opcji w menu
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                if (opt.getAttribute('data-lang') === lang) {
+                    opt.classList.add('bg-emerald-50', 'text-emerald-700');
+                } else {
+                    opt.classList.remove('bg-emerald-50', 'text-emerald-700');
+                }
+            });
+
+            toggleLangMenu(true);
+        }
+
+        // Zamknięcie menu po kliknięciu poza przełącznikiem
+        document.addEventListener('click', function (e) {
+            const switcher = document.getElementById('lang-switcher');
+            if (switcher && !switcher.contains(e.target)) {
+                toggleLangMenu(true);
+            }
+        });
+
+        // Inicjalizacja języka przy załadowaniu strony (zawsze polski jako domyślny)
+        (function initLang() {
+            setLanguage('pl');
+        })();
+    </script>
 
     <!-- SKRYPT LIGHTBOX -->
     <script>
@@ -576,6 +1331,7 @@
         document.addEventListener('keydown', function(event) {
             if (event.key === "Escape") {
                 forceCloseLightbox();
+                toggleLangMenu(true);
             }
         });
     </script>
@@ -587,7 +1343,6 @@
             const result = document.getElementById('contact-result');
             const btn = document.getElementById('contact-submit');
             const btnText = document.getElementById('contact-submit-text');
-            const defaultText = btnText.textContent;
 
             function showResult(ok, msg) {
                 result.textContent = msg;
@@ -597,8 +1352,9 @@
 
             form.addEventListener('submit', async function (e) {
                 e.preventDefault();
+                const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pl;
                 btn.disabled = true;
-                btnText.textContent = 'Wysyłanie...';
+                btnText.textContent = dict.form_sending;
                 result.classList.add('hidden');
 
                 try {
@@ -609,16 +1365,16 @@
                     });
                     const data = await response.json();
                     if (response.ok && data.success) {
-                        showResult(true, 'Dziękujemy! Wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe.');
+                        showResult(true, dict.form_success);
                         form.reset();
                     } else {
-                        showResult(false, 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+                        showResult(false, dict.form_error);
                     }
                 } catch (err) {
-                    showResult(false, 'Błąd połączenia. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+                    showResult(false, dict.form_conn_error);
                 } finally {
                     btn.disabled = false;
-                    btnText.textContent = defaultText;
+                    btnText.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS.pl).form_submit;
                 }
             });
         })();
