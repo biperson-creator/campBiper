@@ -67,22 +67,20 @@
         }
     </style>
 </head>
-<body class="bg-stone-50 text-stone-800 antialiased">
+<body class="bg-stone-50 text-stone-800 antialiased overflow-x-hidden">
 
     <!-- NAWIGACJA -->
     <nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div class="flex justify-between items-center h-16 sm:h-20">
                 <!-- Logo i Nazwa -->
-                <a href="#" class="flex items-center gap-3 sm:gap-4 group">
-                    <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="h-14 w-14 sm:h-16 sm:w-16 object-contain rounded-full shadow-sm group-hover:scale-105 transition duration-300">
-                    <div>
-                        <span class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 block leading-none font-geometric">Camp Biper</span>
-                    </div>
+                <a href="#" class="flex items-center gap-2.5 sm:gap-4 group min-w-0">
+                    <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="h-11 w-11 sm:h-16 sm:w-16 object-contain rounded-full shadow-sm group-hover:scale-105 transition duration-300 shrink-0">
+                    <span class="text-lg sm:text-2xl font-bold tracking-tight text-stone-900 block leading-none font-geometric truncate">Camp Biper</span>
                 </a>
 
-                <!-- Linki menu + Wybór języka w prawym górnym rogu -->
-                <div class="flex items-center gap-3 md:gap-8">
+                <!-- Linki menu + Wybór języka + Menu mobilne -->
+                <div class="flex items-center gap-2 sm:gap-4 md:gap-8">
                     <div class="hidden md:flex items-center space-x-8 text-stone-700 font-semibold">
                         <a href="#o-nas" class="hover:text-emerald-700 transition" data-i18n="nav_about">O nas</a>
                         <a href="#cennik" class="hover:text-emerald-700 transition" data-i18n="nav_pricing">Cennik</a>
@@ -93,7 +91,7 @@
                     <!-- Przełącznik języka (tylko skrót kraju) -->
                     <div class="relative" id="lang-switcher">
                         <button type="button" id="lang-btn" onclick="toggleLangMenu()" aria-expanded="false" aria-haspopup="true"
-                                class="flex items-center gap-2 bg-stone-100 hover:bg-stone-200/80 border border-stone-200 text-stone-800 px-3.5 py-2 rounded-full font-bold text-sm transition shadow-sm cursor-pointer">
+                                class="flex items-center gap-1.5 sm:gap-2 bg-stone-100 hover:bg-stone-200/80 border border-stone-200 text-stone-800 px-3 sm:px-3.5 py-2 rounded-full font-bold text-xs sm:text-sm transition shadow-sm cursor-pointer min-h-[38px]">
                             <span id="lang-current-code" class="uppercase tracking-wide">PL</span>
                             <svg class="w-4 h-4 text-stone-500 transition-transform duration-200" id="lang-chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
@@ -101,36 +99,57 @@
                         </button>
 
                         <div id="lang-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-2xl shadow-xl border border-stone-200 py-1.5 z-50 overflow-hidden">
-                            <button type="button" onclick="setLanguage('pl')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="pl">
+                            <button type="button" onclick="setLanguage('pl')" class="lang-option w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="pl">
                                 <span class="text-xs font-extrabold w-5 text-stone-400">PL</span> Polski
                             </button>
-                            <button type="button" onclick="setLanguage('en')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="en">
+                            <button type="button" onclick="setLanguage('en')" class="lang-option w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="en">
                                 <span class="text-xs font-extrabold w-5 text-stone-400">EN</span> English
                             </button>
-                            <button type="button" onclick="setLanguage('cs')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="cs">
+                            <button type="button" onclick="setLanguage('cs')" class="lang-option w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="cs">
                                 <span class="text-xs font-extrabold w-5 text-stone-400">CS</span> Čeština
                             </button>
-                            <button type="button" onclick="setLanguage('de')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="de">
+                            <button type="button" onclick="setLanguage('de')" class="lang-option w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="de">
                                 <span class="text-xs font-extrabold w-5 text-stone-400">DE</span> Deutsch
                             </button>
-                            <button type="button" onclick="setLanguage('sk')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="sk">
+                            <button type="button" onclick="setLanguage('sk')" class="lang-option w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="sk">
                                 <span class="text-xs font-extrabold w-5 text-stone-400">SK</span> Slovenčina
                             </button>
-                            <button type="button" onclick="setLanguage('nl')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="nl">
+                            <button type="button" onclick="setLanguage('nl')" class="lang-option w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="nl">
                                 <span class="text-xs font-extrabold w-5 text-stone-400">NL</span> Nederlands
                             </button>
-                            <button type="button" onclick="setLanguage('it')" class="lang-option w-full flex items-center gap-3 px-4 py-2 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="it">
+                            <button type="button" onclick="setLanguage('it')" class="lang-option w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-stone-700 hover:bg-emerald-50 hover:text-emerald-700 transition text-left" data-lang="it">
                                 <span class="text-xs font-extrabold w-5 text-stone-400">IT</span> Italiano
                             </button>
                         </div>
                     </div>
+
+                    <!-- Przycisk menu mobilnego -->
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu"
+                            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200/80 border border-stone-200 text-stone-800 transition cursor-pointer">
+                        <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                        <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rozwijane menu mobilne -->
+            <div id="mobile-menu" class="md:hidden hidden border-t border-stone-200 py-3 space-y-1.5">
+                <a href="#o-nas" onclick="toggleMobileMenu(true)" class="block px-4 py-2.5 rounded-xl font-bold text-stone-700 hover:bg-stone-100 hover:text-emerald-700 transition" data-i18n="nav_about">O nas</a>
+                <a href="#cennik" onclick="toggleMobileMenu(true)" class="block px-4 py-2.5 rounded-xl font-bold text-stone-700 hover:bg-stone-100 hover:text-emerald-700 transition" data-i18n="nav_pricing">Cennik</a>
+                <a href="#galeria" onclick="toggleMobileMenu(true)" class="block px-4 py-2.5 rounded-xl font-bold text-stone-700 hover:bg-stone-100 hover:text-emerald-700 transition" data-i18n="nav_gallery">Galeria</a>
+                <div class="pt-1 px-2">
+                    <a href="#kontakt" onclick="toggleMobileMenu(true)" class="block text-center bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-3 rounded-xl font-bold transition shadow-md" data-i18n="nav_book">Rezerwuj</a>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- HERO SECTION -->
-    <section class="relative text-white py-12 md:py-16 overflow-hidden min-h-[60vh] flex items-center justify-center">
+    <section class="relative text-white py-10 sm:py-12 md:py-16 overflow-hidden min-h-[56vh] sm:min-h-[60vh] flex items-center justify-center">
         <!-- Slajder ze zdjęciami w tle -->
         <div class="hero-bg-slider">
             <div class="hero-slide"></div>
@@ -144,35 +163,35 @@
 
         <div class="relative z-20 max-w-5xl mx-auto px-4 text-center flex flex-col items-center justify-center">
             <!-- Wyśrodkowane Logo w białym okręgu -->
-            <div class="w-52 h-52 md:w-64 md:h-64 bg-white rounded-full p-3 shadow-2xl mb-6 flex items-center justify-center border-4 border-white/40 hover:scale-105 transition duration-300">
+            <div class="w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 bg-white rounded-full p-2.5 sm:p-3 shadow-2xl mb-5 sm:mb-6 flex items-center justify-center border-4 border-white/40 hover:scale-105 transition duration-300">
                 <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper" class="w-full h-full object-contain rounded-full">
             </div>
             
             <!-- Nagłówek w czcionce Geometric Sans-Serif Bold/Heavy -->
-            <h1 class="font-geometric text-3xl md:text-5xl font-black tracking-tight mb-4 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)]" data-i18n="hero_title">Wypoczynek w sercu natury</h1>
-            <p class="text-base md:text-lg text-stone-100 max-w-2xl mb-6 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-semibold" data-i18n="hero_subtitle">
+            <h1 class="font-geometric text-2xl sm:text-4xl md:text-5xl font-black tracking-tight mb-3 sm:mb-4 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)]" data-i18n="hero_title">Wypoczynek w sercu natury</h1>
+            <p class="text-sm sm:text-base md:text-lg text-stone-100 max-w-2xl mb-6 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] font-semibold" data-i18n="hero_subtitle">
                 3 hektary prywatnego terenu, stawy, lasy i cisza. Idealne miejsce na kamper, przyczepę lub namiot.
             </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
-                <a href="#kontakt" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3.5 rounded-xl font-extrabold text-base transition shadow-xl text-center" data-i18n="hero_cta_book">Zarezerwuj miejsce</a>
-                <a href="#galeria" class="bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/40 px-8 py-3.5 rounded-xl font-extrabold text-base transition text-center shadow-lg" data-i18n="hero_cta_gallery">Zobacz galerię</a>
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center w-full max-w-sm sm:max-w-none sm:w-auto">
+                <a href="#kontakt" class="bg-emerald-600 hover:bg-emerald-700 text-white px-7 sm:px-8 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition shadow-xl text-center" data-i18n="hero_cta_book">Zarezerwuj miejsce</a>
+                <a href="#galeria" class="bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/40 px-7 sm:px-8 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition text-center shadow-lg" data-i18n="hero_cta_gallery">Zobacz galerię</a>
             </div>
         </div>
     </section>
 
     <!-- O NAS + MAPA GOOGLE MAPS -->
-    <section id="o-nas" class="py-20 bg-white">
+    <section id="o-nas" class="py-14 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-stretch">
                 
                 <!-- LEWA KOLUMNA: NAGŁÓWEK + OPIS -->
-                <div class="text-stone-600 space-y-4 leading-relaxed font-medium flex flex-col justify-between">
+                <div class="text-stone-600 space-y-4 leading-relaxed font-medium flex flex-col justify-between text-sm sm:text-base">
                     
                     <!-- NAGŁÓWEK W LEWEJ KOLUMNIE -->
                     <div>
-                        <span class="text-emerald-700 font-bold uppercase tracking-wider text-sm" data-i18n="about_eyebrow">Odkryj Camp Biper</span>
-                        <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mt-2 font-geometric leading-tight" data-i18n="about_title">Twoja oaza spokoju na 3 hektarach prywatnej natury</h2>
+                        <span class="text-emerald-700 font-bold uppercase tracking-wider text-xs sm:text-sm" data-i18n="about_eyebrow">Odkryj Camp Biper</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-stone-900 mt-2 font-geometric leading-tight" data-i18n="about_title">Twoja oaza spokoju na 3 hektarach prywatnej natury</h2>
                     </div>
 
                     <!-- TREŚĆ OPISU -->
@@ -195,19 +214,19 @@
                     <!-- STATYSTYKI W LEWEJ KOLUMNIE -->
                     <div class="grid grid-cols-2 gap-4 border-t border-stone-100 pt-6 mt-6">
                         <div>
-                            <span class="block text-3xl font-black text-emerald-800 font-geometric">3 ha</span>
-                            <span class="text-sm text-stone-500 font-bold" data-i18n="stat_area">Prywatnego terenu</span>
+                            <span class="block text-2xl sm:text-3xl font-black text-emerald-800 font-geometric">3 ha</span>
+                            <span class="text-xs sm:text-sm text-stone-500 font-bold" data-i18n="stat_area">Prywatnego terenu</span>
                         </div>
                         <div>
-                            <span class="block text-3xl font-black text-emerald-800 font-geometric">100%</span>
-                            <span class="text-sm text-stone-500 font-bold" data-i18n="stat_nature">Bliskości z naturą</span>
+                            <span class="block text-2xl sm:text-3xl font-black text-emerald-800 font-geometric">100%</span>
+                            <span class="text-xs sm:text-sm text-stone-500 font-bold" data-i18n="stat_nature">Bliskości z naturą</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- PRAWA KOLUMNA: MAPA GOOGLE -->
                 <div class="flex flex-col justify-end h-full">
-                    <div class="relative w-full h-full min-h-[400px] rounded-2xl overflow-hidden shadow-2xl border-2 border-stone-200">
+                    <div class="relative w-full h-full min-h-[320px] sm:min-h-[400px] rounded-2xl overflow-hidden shadow-2xl border-2 border-stone-200">
                         <iframe 
                             class="w-full h-full border-0 absolute inset-0"
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2464.385419914846!2d19.3453232!3d51.8449494!2m3!1f0!2f39.44!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471bb441e8dcd501%3A0x89de8fb9aa11993!2zQnJ1xbx5Y3prYSBNYcWCYSAySiwgOTUtMDcwIEJydcW8eWN6a2EgTWHFgmE!5e1!3m2!1spl!2spl!4v1710000000000!5m2!1spl!2spl" 
@@ -218,7 +237,7 @@
                         
                         <a href="https://www.google.com/maps/place/Bru%C5%BCyczka+Ma%C5%82a+2J,+95-070+Bru%C5%BCyczka+Ma%C5%82a/@51.8441457,19.3477261,143a,35y,39.44t/data=!3m1!1e3!4m15!1m8!3m7!1s0x471bb46a71b458d3:0x261ad6652e202d2c!2zQnJ1xbx5Y3prYSBNYcWCYSAyLCA9NS0wNzAgQnJ1xbx5Y3prYSBNYcWCYQ!3b1!8m2!3d51.8459617!4d19.3464192!16s%2Fg%2F11j_1m_dkq!3m5!1s0x471bb441e8dcd501:0x89de8fb9aa11993!8m2!3d51.8449494!4d19.3478982!16s%2Fg%2F11h9ypsf0c?hl=pl-PL&entry=ttu" 
                            target="_blank" 
-                           class="absolute bottom-4 right-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2 backdrop-blur-sm z-10"
+                           class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-3.5 sm:px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2 backdrop-blur-sm z-10"
                            data-i18n="map_btn">
                             📍 Otwórz w Google Maps 3D
                         </a>
@@ -231,62 +250,62 @@
     </section>
 
     <!-- CENNIK I UDOGODNIENIA -->
-    <section id="cennik" class="py-20 bg-stone-100">
+    <section id="cennik" class="py-14 sm:py-20 bg-stone-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric" data-i18n="pricing_title">Cennik i wyposażenie</h2>
-                <p class="text-stone-600 max-w-2xl mx-auto font-semibold" data-i18n="pricing_subtitle">Przejrzyste zasady i komfortowe warunki pobytu.</p>
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-4xl font-black text-stone-900 mb-3 sm:mb-4 font-geometric" data-i18n="pricing_title">Cennik i wyposażenie</h2>
+                <p class="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto font-semibold" data-i18n="pricing_subtitle">Przejrzyste zasady i komfortowe warunki pobytu.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12 items-stretch">
                 
                 <!-- KARTA CENNIKA -->
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between">
+                <div class="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between">
                     <div>
-                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric text-center" data-i18n="pricing_per_night">Cena za dobę:</h3>
+                        <h3 class="text-xl sm:text-2xl font-bold text-stone-900 mb-5 sm:mb-6 font-geometric text-center" data-i18n="pricing_per_night">Cena za dobę:</h3>
                         
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-center">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-6 text-center">
                             
                             <!-- 1) Samochód -->
-                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
-                                <span class="text-3xl mb-2">🚗</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_car">Samochód</span>
-                                <span class="text-xl font-black text-emerald-700 mt-1">20 zł</span>
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-2xl sm:text-3xl mb-1.5 sm:mb-2">🚗</span>
+                                <span class="text-[11px] sm:text-xs font-bold text-stone-500 uppercase" data-i18n="price_car">Samochód</span>
+                                <span class="text-lg sm:text-xl font-black text-emerald-700 mt-1">20 zł</span>
                             </div>
 
                             <!-- 2) Kamper -->
-                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
-                                <span class="text-3xl mb-2">🚐</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_camper">Kamper</span>
-                                <span class="text-xl font-black text-emerald-700 mt-1">40 zł</span>
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-2xl sm:text-3xl mb-1.5 sm:mb-2">🚐</span>
+                                <span class="text-[11px] sm:text-xs font-bold text-stone-500 uppercase" data-i18n="price_camper">Kamper</span>
+                                <span class="text-lg sm:text-xl font-black text-emerald-700 mt-1">40 zł</span>
                             </div>
 
                             <!-- 3) Przyczepa -->
-                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
-                                <span class="text-3xl mb-2">🛞</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_trailer">Przyczepa</span>
-                                <span class="text-xl font-black text-emerald-700 mt-1">20 zł</span>
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-2xl sm:text-3xl mb-1.5 sm:mb-2">🛞</span>
+                                <span class="text-[11px] sm:text-xs font-bold text-stone-500 uppercase" data-i18n="price_trailer">Przyczepa</span>
+                                <span class="text-lg sm:text-xl font-black text-emerald-700 mt-1">20 zł</span>
                             </div>
 
                             <!-- 4) Namiot -->
-                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
-                                <span class="text-3xl mb-2">⛺</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_tent">Namiot</span>
-                                <span class="text-xl font-black text-emerald-700 mt-1">10 zł</span>
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-2xl sm:text-3xl mb-1.5 sm:mb-2">⛺</span>
+                                <span class="text-[11px] sm:text-xs font-bold text-stone-500 uppercase" data-i18n="price_tent">Namiot</span>
+                                <span class="text-lg sm:text-xl font-black text-emerald-700 mt-1">10 zł</span>
                             </div>
 
                             <!-- 5) Osoba dorosła / Dziecko > 3 lat -->
-                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
-                                <span class="text-3xl mb-2">👤</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_person">Osoba dorosła lub dziecko > 3 lat</span>
-                                <span class="text-xl font-black text-emerald-700 mt-1">10 zł</span>
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-2xl sm:text-3xl mb-1.5 sm:mb-2">👤</span>
+                                <span class="text-[11px] sm:text-xs font-bold text-stone-500 uppercase" data-i18n="price_person">Osoba dorosła lub dziecko > 3 lat</span>
+                                <span class="text-lg sm:text-xl font-black text-emerald-700 mt-1">10 zł</span>
                             </div>
 
                             <!-- 6) Zwierzę -->
-                            <div class="p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
-                                <span class="text-3xl mb-2">🐶</span>
-                                <span class="text-xs font-bold text-stone-500 uppercase" data-i18n="price_pet">Zwierzę</span>
-                                <span class="text-xl font-black text-emerald-700 mt-1">5 zł</span>
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center">
+                                <span class="text-2xl sm:text-3xl mb-1.5 sm:mb-2">🐶</span>
+                                <span class="text-[11px] sm:text-xs font-bold text-stone-500 uppercase" data-i18n="price_pet">Zwierzę</span>
+                                <span class="text-lg sm:text-xl font-black text-emerald-700 mt-1">5 zł</span>
                             </div>
 
                         </div>
@@ -294,28 +313,28 @@
                 </div>
 
                 <!-- UDOGODNIENIA I ZASADY -->
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between space-y-6">
+                <div class="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-stone-200 h-full flex flex-col justify-between space-y-6">
                     <div>
-                        <h3 class="text-2xl font-bold text-stone-900 mb-6 font-geometric" data-i18n="amenities_title">Dostępne udogodnienia</h3>
+                        <h3 class="text-xl sm:text-2xl font-bold text-stone-900 mb-5 sm:mb-6 font-geometric" data-i18n="amenities_title">Dostępne udogodnienia</h3>
                         
-                        <ul class="space-y-4 text-stone-600 font-medium text-sm mb-6">
+                        <ul class="space-y-3.5 sm:space-y-4 text-stone-600 font-medium text-sm mb-6">
                             <li class="flex items-center gap-3">
-                                <span class="text-xl">🛡️</span> <span data-i18n="amenity_cancel">Bezpłatne anulowanie rezerwacji</span>
+                                <span class="text-xl shrink-0">🛡️</span> <span data-i18n="amenity_cancel">Bezpłatne anulowanie rezerwacji</span>
                             </li>
                             <li class="flex items-center gap-3">
-                                <span class="text-xl">⚡</span> <span data-i18n="amenity_power">Dostęp do prądu – 10 zł</span>
+                                <span class="text-xl shrink-0">⚡</span> <span data-i18n="amenity_power">Dostęp do prądu – 10 zł</span>
                             </li>
                             <li class="flex items-center gap-3">
-                                <span class="text-xl">🚰</span> <span data-i18n="amenity_water">Napełnienie wody – 5 zł</span>
+                                <span class="text-xl shrink-0">🚰</span> <span data-i18n="amenity_water">Napełnienie wody – 5 zł</span>
                             </li>
                             <li class="flex items-center gap-3 text-stone-800 font-bold">
-                                <span class="text-xl">🗑️</span> <span data-i18n="amenity_bins">Śmietniki na terenie posesji</span>
+                                <span class="text-xl shrink-0">🗑️</span> <span data-i18n="amenity_bins">Śmietniki na terenie posesji</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="border-t border-stone-100 pt-6">
-                        <h4 class="font-bold text-stone-900 mb-2" data-i18n="rules_title">Dojazd i zasady</h4>
+                    <div class="border-t border-stone-100 pt-5 sm:pt-6">
+                        <h4 class="font-bold text-stone-900 mb-2 text-sm sm:text-base" data-i18n="rules_title">Dojazd i zasady</h4>
                         <ul class="space-y-2 text-stone-500 text-xs leading-relaxed">
                             <li data-i18n="rule_checkin">• Godziny zameldowania: od 12:00 do 21:00</li>
                             <li data-i18n="rule_checkout">• Godziny wymeldowania: do 12:00</li>
@@ -329,153 +348,153 @@
     </section>
 
     <!-- GALERIA ZDJĘĆ -->
-    <section id="galeria" class="py-20 bg-white">
+    <section id="galeria" class="py-14 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl sm:text-4xl font-black text-stone-900 mb-4 font-geometric" data-i18n="gallery_title">Galeria Camp Biper</h2>
-                <p class="text-stone-600 font-semibold" data-i18n="gallery_subtitle">Odkryj 3 hektary prywatnej natury – lasy, stawy, urokliwe ścieżki i przestronne polany postojowe.</p>
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-4xl font-black text-stone-900 mb-3 sm:mb-4 font-geometric" data-i18n="gallery_title">Galeria Camp Biper</h2>
+                <p class="text-sm sm:text-base text-stone-600 font-semibold" data-i18n="gallery_subtitle">Odkryj 3 hektary prywatnej natury – lasy, stawy, urokliwe ścieżki i przestronne polany postojowe.</p>
             </div>
             
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
                 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="1.jpg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Widok z lotu ptaka na Camp Biper" data-i18n-alt="gal_1" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_1">Widok z lotu ptaka na Camp Biper</div>
+                    <img src="1.jpg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Widok z lotu ptaka na Camp Biper" data-i18n-alt="gal_1" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_1">Widok z lotu ptaka na Camp Biper</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="2.jpg" onerror="this.onerror=null; this.src='2.jpeg';" alt="Droga wjazdowa od strony kempingu" data-i18n-alt="gal_2" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_2">Droga wjazdowa od strony kempingu</div>
+                    <img src="2.jpg" onerror="this.onerror=null; this.src='2.jpeg';" alt="Droga wjazdowa od strony kempingu" data-i18n-alt="gal_2" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_2">Droga wjazdowa od strony kempingu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="3.jpg" onerror="this.onerror=null; this.src='3.jpeg';" alt="Słoneczny horyzont Camp Biper" data-i18n-alt="gal_3" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_3">Słoneczny horyzont Camp Biper</div>
+                    <img src="3.jpg" onerror="this.onerror=null; this.src='3.jpeg';" alt="Słoneczny horyzont Camp Biper" data-i18n-alt="gal_3" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_3">Słoneczny horyzont Camp Biper</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="4.jpg" onerror="this.onerror=null; this.src='4.jpeg';" alt="Oczko wodne z rzęsą wodną" data-i18n-alt="gal_4" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_4">Oczko wodne z rzęsą wodną</div>
+                    <img src="4.jpg" onerror="this.onerror=null; this.src='4.jpeg';" alt="Oczko wodne z rzęsą wodną" data-i18n-alt="gal_4" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_4">Oczko wodne z rzęsą wodną</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="5.jpg" onerror="this.onerror=null; this.src='5.jpeg';" alt="Zadbane parcelowane łąki" data-i18n-alt="gal_5" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_5">Zadbane parcelowane łąki</div>
+                    <img src="5.jpg" onerror="this.onerror=null; this.src='5.jpeg';" alt="Zadbane parcelowane łąki" data-i18n-alt="gal_5" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_5">Zadbane parcelowane łąki</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="6.jpg" onerror="this.onerror=null; this.src='6.jpeg';" alt="Spokojna droga dojazdowa" data-i18n-alt="gal_6" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_6">Spokojna droga dojazdowa</div>
+                    <img src="6.jpg" onerror="this.onerror=null; this.src='6.jpeg';" alt="Spokojna droga dojazdowa" data-i18n-alt="gal_6" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_6">Spokojna droga dojazdowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="7.jpg" onerror="this.onerror=null; this.src='7.jpeg';" alt="Spokojny zakątek wypoczynkowy" data-i18n-alt="gal_7" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_7">Spokojny zakątek wypoczynkowy</div>
+                    <img src="7.jpg" onerror="this.onerror=null; this.src='7.jpeg';" alt="Spokojny zakątek wypoczynkowy" data-i18n-alt="gal_7" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_7">Spokojny zakątek wypoczynkowy</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="8.jpg" onerror="this.onerror=null; this.src='8.jpeg';" alt="Zielona polana ze starodrzewem" data-i18n-alt="gal_8" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_8">Zielona polana ze starodrzewem</div>
+                    <img src="8.jpg" onerror="this.onerror=null; this.src='8.jpeg';" alt="Zielona polana ze starodrzewem" data-i18n-alt="gal_8" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_8">Zielona polana ze starodrzewem</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="9.jpg" onerror="this.onerror=null; this.src='9.jpeg';" alt="Duże parcele dla kamperów" data-i18n-alt="gal_9" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_9">Duże parcele dla kamperów</div>
+                    <img src="9.jpg" onerror="this.onerror=null; this.src='9.jpeg';" alt="Duże parcele dla kamperów" data-i18n-alt="gal_9" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_9">Duże parcele dla kamperów</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="10.jpg" onerror="this.onerror=null; this.src='10.jpeg';" alt="Malownicze oczko wodne" data-i18n-alt="gal_10" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_10">Malownicze oczko wodne</div>
+                    <img src="10.jpg" onerror="this.onerror=null; this.src='10.jpeg';" alt="Malownicze oczko wodne" data-i18n-alt="gal_10" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_10">Malownicze oczko wodne</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="11.jpg" onerror="this.onerror=null; this.src='11.jpeg';" alt="Zadbana infrastruktura posesji" data-i18n-alt="gal_11" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_11">Zadbana infrastruktura posesji</div>
+                    <img src="11.jpg" onerror="this.onerror=null; this.src='11.jpeg';" alt="Zadbana infrastruktura posesji" data-i18n-alt="gal_11" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_11">Zadbana infrastruktura posesji</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="12.jpg" onerror="this.onerror=null; this.src='12.jpeg';" alt="Cicha polana na uboczu" data-i18n-alt="gal_12" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_12">Cicha polana na uboczu</div>
+                    <img src="12.jpg" onerror="this.onerror=null; this.src='12.jpeg';" alt="Cicha polana na uboczu" data-i18n-alt="gal_12" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_12">Cicha polana na uboczu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="13.jpg" onerror="this.onerror=null; this.src='13.jpeg';" alt="Słoneczna polana dla kamperów" data-i18n-alt="gal_13" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_13">Słoneczna polana dla kamperów</div>
+                    <img src="13.jpg" onerror="this.onerror=null; this.src='13.jpeg';" alt="Słoneczna polana dla kamperów" data-i18n-alt="gal_13" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_13">Słoneczna polana dla kamperów</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="14.jpg" onerror="this.onerror=null; this.src='14.jpeg';" alt="Bujna przyroda wokół stawu" data-i18n-alt="gal_14" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_14">Bujna przyroda wokół stawu</div>
+                    <img src="14.jpg" onerror="this.onerror=null; this.src='14.jpeg';" alt="Bujna przyroda wokół stawu" data-i18n-alt="gal_14" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_14">Bujna przyroda wokół stawu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="15.jpg" onerror="this.onerror=null; this.src='15.jpeg';" alt="Strefa relaksu pod dębami" data-i18n-alt="gal_15" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_15">Strefa relaksu pod dębami</div>
+                    <img src="15.jpg" onerror="this.onerror=null; this.src='15.jpeg';" alt="Strefa relaksu pod dębami" data-i18n-alt="gal_15" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_15">Strefa relaksu pod dębami</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="16.jpg" onerror="this.onerror=null; this.src='16.jpeg';" alt="Prywatne ścieżki leśne" data-i18n-alt="gal_16" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_16">Prywatne ścieżki leśne</div>
+                    <img src="16.jpg" onerror="this.onerror=null; this.src='16.jpeg';" alt="Prywatne ścieżki leśne" data-i18n-alt="gal_16" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_16">Prywatne ścieżki leśne</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="17.jpg" onerror="this.onerror=null; this.src='17.jpeg';" alt="Przestronne zielone pola" data-i18n-alt="gal_17" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_17">Przestronne zielone pola</div>
+                    <img src="17.jpg" onerror="this.onerror=null; this.src='17.jpeg';" alt="Przestronne zielone pola" data-i18n-alt="gal_17" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_17">Przestronne zielone pola</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="18.jpg" onerror="this.onerror=null; this.src='18.jpeg';" alt="Urokliwy wjazd do Camp Biper" data-i18n-alt="gal_18" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_18">Urokliwy wjazd do Camp Biper</div>
+                    <img src="18.jpg" onerror="this.onerror=null; this.src='18.jpeg';" alt="Urokliwy wjazd do Camp Biper" data-i18n-alt="gal_18" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_18">Urokliwy wjazd do Camp Biper</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="19.jpg" onerror="this.onerror=null; this.src='19.jpeg';" alt="Przestronna polana postojowa" data-i18n-alt="gal_19" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_19">Przestronna polana postojowa</div>
+                    <img src="19.jpg" onerror="this.onerror=null; this.src='19.jpeg';" alt="Przestronna polana postojowa" data-i18n-alt="gal_19" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_19">Przestronna polana postojowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="20.jpg" onerror="this.onerror=null; this.src='20.jpeg';" alt="Wykoszone ścieżki pośród natury" data-i18n-alt="gal_20" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_20">Wykoszone ścieżki pośród natury</div>
+                    <img src="20.jpg" onerror="this.onerror=null; this.src='20.jpeg';" alt="Wykoszone ścieżki pośród natury" data-i18n-alt="gal_20" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_20">Wykoszone ścieżki pośród natury</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="21.jpg" onerror="this.onerror=null; this.src='21.jpeg';" alt="Oczko wodne i dzika przyroda" data-i18n-alt="gal_21" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_21">Oczko wodne i dzika przyroda</div>
+                    <img src="21.jpg" onerror="this.onerror=null; this.src='21.jpeg';" alt="Oczko wodne i dzika przyroda" data-i18n-alt="gal_21" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_21">Oczko wodne i dzika przyroda</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="22.jpg" onerror="this.onerror=null; this.src='22.jpeg';" alt="Mieszkańcy naszego stawu" data-i18n-alt="gal_22" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_22">Mieszkańcy naszego stawu</div>
+                    <img src="22.jpg" onerror="this.onerror=null; this.src='22.jpeg';" alt="Mieszkańcy naszego stawu" data-i18n-alt="gal_22" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_22">Mieszkańcy naszego stawu</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="23.jpg" onerror="this.onerror=null; this.src='23.jpeg';" alt="Swojski krajobraz łąkowy" data-i18n-alt="gal_23" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_23">Swojski krajobraz łąkowy</div>
+                    <img src="23.jpg" onerror="this.onerror=null; this.src='23.jpeg';" alt="Swojski krajobraz łąkowy" data-i18n-alt="gal_23" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_23">Swojski krajobraz łąkowy</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="24.jpg" onerror="this.onerror=null; this.src='24.jpeg';" alt="Zadbane, zacienione parcele" data-i18n-alt="gal_24" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_24">Zadbane, zacienione parcele</div>
+                    <img src="24.jpg" onerror="this.onerror=null; this.src='24.jpeg';" alt="Zadbane, zacienione parcele" data-i18n-alt="gal_24" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_24">Zadbane, zacienione parcele</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="25.jpg" onerror="this.onerror=null; this.src='25.jpeg';" alt="Klimatyczna przestrzeń do odpoczynku" data-i18n-alt="gal_25" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_25">Klimatyczna przestrzeń do odpoczynku</div>
+                    <img src="25.jpg" onerror="this.onerror=null; this.src='25.jpeg';" alt="Klimatyczna przestrzeń do odpoczynku" data-i18n-alt="gal_25" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_25">Klimatyczna przestrzeń do odpoczynku</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="26.jpg" onerror="this.onerror=null; this.src='26.jpeg';" alt="Główna polana kempingowa" data-i18n-alt="gal_26" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_26">Główna polana kempingowa</div>
+                    <img src="26.jpg" onerror="this.onerror=null; this.src='26.jpeg';" alt="Główna polana kempingowa" data-i18n-alt="gal_26" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_26">Główna polana kempingowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="27.jpg" onerror="this.onerror=null; this.src='27.jpeg';" alt="Malownicza droga dojazdowa" data-i18n-alt="gal_27" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_27">Malownicza droga dojazdowa</div>
+                    <img src="27.jpg" onerror="this.onerror=null; this.src='27.jpeg';" alt="Malownicza droga dojazdowa" data-i18n-alt="gal_27" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_27">Malownicza droga dojazdowa</div>
                 </div>
 
                 <div class="overflow-hidden rounded-2xl shadow-md group cursor-pointer" onclick="openLightbox(this)">
-                    <img src="28.jpg" onerror="this.onerror=null; this.src='28.jpeg';" alt="Otwarta przestrzeń pod lasem" data-i18n-alt="gal_28" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
-                    <div class="p-4 text-sm font-bold text-stone-700 text-center" data-i18n="gal_28">Otwarta przestrzeń pod lasem</div>
+                    <img src="28.jpg" onerror="this.onerror=null; this.src='28.jpeg';" alt="Otwarta przestrzeń pod lasem" data-i18n-alt="gal_28" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-stone-700 text-center" data-i18n="gal_28">Otwarta przestrzeń pod lasem</div>
                 </div>
 
             </div>
@@ -483,60 +502,60 @@
     </section>
 
     <!-- LIGHTBOX MODAL (Powiększanie zdjęć) -->
-    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm" onclick="closeLightbox(event)">
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm" onclick="closeLightbox(event)">
         <!-- Przycisk X w prawym górnym rogu -->
-        <button class="absolute top-6 right-8 text-white text-4xl font-black hover:text-emerald-400 transition cursor-pointer z-50 select-none" onclick="forceCloseLightbox()">&times;</button>
+        <button class="absolute top-3 right-4 sm:top-6 sm:right-8 text-white text-4xl font-black hover:text-emerald-400 transition cursor-pointer z-50 select-none w-11 h-11 flex items-center justify-center" onclick="forceCloseLightbox()">&times;</button>
         
         <!-- Kontener na powiększone zdjęcie -->
-        <div class="relative max-w-[90vw] max-h-[90vh] flex flex-col items-center justify-center">
-            <img id="lightbox-img" src="" alt="" class="max-w-[85vw] max-h-[80vh] object-contain shadow-2xl">
-            <div id="lightbox-caption" class="mt-4 text-center text-white text-lg font-bold"></div>
+        <div class="relative max-w-[94vw] sm:max-w-[90vw] max-h-[90vh] flex flex-col items-center justify-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-[92vw] sm:max-w-[85vw] max-h-[75vh] sm:max-h-[80vh] object-contain shadow-2xl">
+            <div id="lightbox-caption" class="mt-3 sm:mt-4 text-center text-white text-sm sm:text-lg font-bold px-2"></div>
         </div>
     </div>
 
     <!-- KONTAKT / REZERWACJA -->
-    <section id="kontakt" class="py-20 bg-stone-900 text-white">
+    <section id="kontakt" class="py-14 sm:py-20 bg-stone-900 text-white">
         <div class="max-w-5xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="w-32 h-32 mx-auto mb-6 rounded-full border-2 border-emerald-500 shadow-lg object-contain bg-white p-1">
-                <h2 class="text-3xl sm:text-4xl font-black mb-4 font-geometric" data-i18n="contact_title">Skontaktuj się z nami</h2>
-                <p class="text-stone-400 font-semibold" data-i18n="contact_subtitle">Masz pytania lub chcesz zarezerwować miejsce? Wyślij wiadomość lub zadzwoń!</p>
+            <div class="text-center mb-10 sm:mb-12">
+                <img src="logo.png.png" onerror="this.onerror=null; this.src='logo.png';" alt="Camp Biper Logo" class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-5 sm:mb-6 rounded-full border-2 border-emerald-500 shadow-lg object-contain bg-white p-1">
+                <h2 class="text-2xl sm:text-4xl font-black mb-3 sm:mb-4 font-geometric" data-i18n="contact_title">Skontaktuj się z nami</h2>
+                <p class="text-sm sm:text-base text-stone-400 font-semibold" data-i18n="contact_subtitle">Masz pytania lub chcesz zarezerwować miejsce? Wyślij wiadomość lub zadzwoń!</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
                 
                 <!-- Informacje kontaktowe -->
-                <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-6">
-                    <h3 class="text-xl font-bold text-emerald-400 mb-4 font-geometric" data-i18n="contact_info_title">Dane kontaktowe</h3>
+                <div class="bg-stone-800 p-5 sm:p-8 rounded-2xl border border-stone-700 shadow-xl space-y-5 sm:space-y-6">
+                    <h3 class="text-lg sm:text-xl font-bold text-emerald-400 mb-2 sm:mb-4 font-geometric" data-i18n="contact_info_title">Dane kontaktowe</h3>
                     
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">📞</div>
-                        <div>
+                    <div class="flex items-center gap-3.5 sm:gap-4">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-xl sm:text-2xl shrink-0">📞</div>
+                        <div class="min-w-0">
                             <span class="text-xs text-stone-400 block uppercase font-bold" data-i18n="contact_phone_label">Telefon</span>
-                            <a href="tel:609779360" class="text-xl font-extrabold text-white hover:text-emerald-400 transition">609 779 360</a>
+                            <a href="tel:609779360" class="text-lg sm:text-xl font-extrabold text-white hover:text-emerald-400 transition">609 779 360</a>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-4 border-t border-stone-700/60 pt-6">
-                        <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">✉️</div>
-                        <div>
+                    <div class="flex items-center gap-3.5 sm:gap-4 border-t border-stone-700/60 pt-5 sm:pt-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-xl sm:text-2xl shrink-0">✉️</div>
+                        <div class="min-w-0">
                             <span class="text-xs text-stone-400 block uppercase font-bold" data-i18n="contact_email_label">E-mail</span>
-                            <a href="mailto:biperson@gmail.com" class="text-xl font-extrabold text-white hover:text-emerald-400 transition">biperson@gmail.com</a>
+                            <a href="mailto:biperson@gmail.com" class="text-base sm:text-xl font-extrabold text-white hover:text-emerald-400 transition break-all">biperson@gmail.com</a>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-4 border-t border-stone-700/60 pt-6">
-                        <div class="w-12 h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-2xl">📍</div>
-                        <div>
+                    <div class="flex items-center gap-3.5 sm:gap-4 border-t border-stone-700/60 pt-5 sm:pt-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-emerald-900/50 border border-emerald-500/30 rounded-xl flex items-center justify-center text-xl sm:text-2xl shrink-0">📍</div>
+                        <div class="min-w-0">
                             <span class="text-xs text-stone-400 block uppercase font-bold" data-i18n="contact_address_label">Adres</span>
-                            <span class="text-base font-semibold text-stone-200">Brużyczka Mała 2J, 95-070 Aleksandrów Łódzki</span>
+                            <span class="text-sm sm:text-base font-semibold text-stone-200 break-words">Brużyczka Mała 2J, 95-070 Aleksandrów Łódzki</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Formularz kontaktowy (Web3Forms -> e-mail) -->
-                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-xl space-y-4">
-                    <h3 class="text-xl font-bold text-emerald-400 mb-2 font-geometric" data-i18n="form_title">Wyślij szybką wiadomość</h3>
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="bg-stone-800 p-5 sm:p-8 rounded-2xl border border-stone-700 shadow-xl space-y-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-emerald-400 mb-2 font-geometric" data-i18n="form_title">Wyślij szybką wiadomość</h3>
 
                     <!-- Ustawienia Web3Forms -->
                     <input type="hidden" name="access_key" value="7a82a90c-d0e3-43d6-9059-3cfcf5a3fa6d">
@@ -547,17 +566,17 @@
 
                     <div>
                         <label class="block text-xs uppercase font-bold text-stone-400 mb-1" data-i18n="form_name_label">Imię i Nazwisko</label>
-                        <input type="text" name="name" required placeholder="np. Jan Kowalski" data-i18n-placeholder="form_name_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <input type="text" name="name" required placeholder="np. Jan Kowalski" data-i18n-placeholder="form_name_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium min-h-[44px]">
                     </div>
 
                     <div>
                         <label class="block text-xs uppercase font-bold text-stone-400 mb-1" data-i18n="form_email_label">E-mail</label>
-                        <input type="email" name="email" required placeholder="Twój adres e-mail" data-i18n-placeholder="form_email_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <input type="email" name="email" required placeholder="Twój adres e-mail" data-i18n-placeholder="form_email_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium min-h-[44px]">
                     </div>
 
                     <div>
                         <label class="block text-xs uppercase font-bold text-stone-400 mb-1" data-i18n="form_phone_label">Numer telefonu (opcjonalnie)</label>
-                        <input type="tel" name="phone" placeholder="np. 600 000 000" data-i18n-placeholder="form_phone_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium">
+                        <input type="tel" name="phone" placeholder="np. 600 000 000" data-i18n-placeholder="form_phone_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium min-h-[44px]">
                     </div>
 
                     <div>
@@ -565,12 +584,12 @@
                         <textarea name="message" rows="4" required placeholder="Dzień dobry, chciałbym zapytać o rezerwację miejsca..." data-i18n-placeholder="form_msg_ph" class="w-full bg-stone-900 border border-stone-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 transition font-medium"></textarea>
                     </div>
 
-                    <button id="contact-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                    <button id="contact-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 min-h-[48px]">
                         <span>✉️</span> <span id="contact-submit-text" data-i18n="form_submit">Wyślij wiadomość mailową</span>
                     </button>
 
                     <!-- Komunikat o wyniku wysyłki -->
-                    <p id="contact-result" class="hidden text-center font-bold rounded-xl p-3"></p>
+                    <p id="contact-result" class="hidden text-center font-bold rounded-xl p-3 text-sm"></p>
                 </form>
 
             </div>
@@ -578,9 +597,33 @@
     </section>
 
     <!-- STOPKA -->
-    <footer class="bg-stone-950 text-stone-500 py-8 text-center text-sm border-t border-stone-800 font-semibold">
+    <footer class="bg-stone-950 text-stone-500 py-7 sm:py-8 text-center text-xs sm:text-sm border-t border-stone-800 font-semibold px-4">
         <p data-i18n="footer_rights">&copy; 2026 Camp Biper. Wszelkie prawa zastrzeżone.</p>
     </footer>
+
+    <!-- SKRYPT MENU MOBILNEGO -->
+    <script>
+        function toggleMobileMenu(forceClose = false) {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            const openIcon = document.getElementById('mobile-menu-icon-open');
+            const closeIcon = document.getElementById('mobile-menu-icon-close');
+            if (!menu || !btn) return;
+
+            const isHidden = menu.classList.contains('hidden');
+            if (forceClose || !isHidden) {
+                menu.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            } else {
+                menu.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            }
+        }
+    </script>
 
     <!-- SKRYPT TŁUMACZEŃ (PL, EN, CS, DE, SK, NL, IT) -->
     <script>
@@ -1038,7 +1081,7 @@
                 form_success: "Ďakujeme! Správa bola odoslaná. Odpovieme čo najskôr.",
                 form_error: "Správu sa nepodarilo odoslať. Skúste to znova alebo zavolajte: 609 779 360.",
                 form_conn_error: "Chyba pripojenia. Skúste to znova alebo zavolajte: 609 779 360.",
-                footer_rights: "© 2026 Camp Biper. Všetky práva vyhradené."
+                footer_rights: "© 2026 Camp Biper. Všetky práva vyhrazena."
             },
             nl: {
                 nav_about: "Over ons",
@@ -1332,6 +1375,7 @@
             if (event.key === "Escape") {
                 forceCloseLightbox();
                 toggleLangMenu(true);
+                toggleMobileMenu(true);
             }
         });
     </script>
